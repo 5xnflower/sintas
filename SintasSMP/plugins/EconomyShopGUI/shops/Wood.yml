@@ -1,0 +1,53 @@
+pages:
+  page1:
+    items:
+      '1':
+        material: OAK_LOG
+        stack-size: 64
+        buy: 20
+        sell: 2
+      '2':
+        material: SPRUCE_LOG
+        stack-size: 64
+        buy: 20
+        sell: 2
+      '3':
+        material: BIRCH_LOG
+        stack-size: 64
+        buy: 20
+        sell: 2
+      '4':
+        material: JUNGLE_LOG
+        stack-size: 64
+        buy: 24
+        sell: 2
+      '5':
+        material: ACACIA_LOG
+        stack-size: 64
+        buy: 24
+        sell: 2
+      '6':
+        material: DARK_OAK_LOG
+        stack-size: 64
+        buy: 28
+        sell: 3
+      '7':
+        material: CHERRY_LOG
+        stack-size: 64
+        buy: 28
+        sell: 3
+      '8':
+        material: MANGROVE_LOG
+        stack-size: 64
+        buy: 28
+        sell: 3
+      '9':
+        material: CRIMSON_STEM
+        stack-size: 64
+        buy: 36
+        sell: 3
+      '10':
+        material: WARPED_STEM
+        stack-size: 64
+        buy: 36
+        sell: 3

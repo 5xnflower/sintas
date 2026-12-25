@@ -1,0 +1,555 @@
+[15:19:19] [ServerMain/INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.5.0.2+1-LTS-2; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[15:19:19] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[15:19:20] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[15:19:21] [Paper Plugin Remapper Thread - 1/INFO]: [PluginRemapper] Remapping plugin 'plugins\SintasCore-1.0.0-SNAPSHOT.jar'...
+[15:19:21] [Paper Plugin Remapper Thread - 1/INFO]: [PluginRemapper] Done remapping plugin 'plugins\SintasCore-1.0.0-SNAPSHOT.jar' in 513ms.
+[15:19:23] [ServerMain/INFO]: [PluginInitializerManager] Initialized 33 plugins
+[15:19:23] [ServerMain/INFO]: [PluginInitializerManager] Paper plugins (6):
+ - AdvancedServerList (5.9.1), EconomyShopGUI (7.4.0), ExcellentCrates (7.4.0), Typewriter (0.9.0-beta-177), Veinminer (2.14.1), emotecraft (3.2.0-b.build.176)
+[15:19:23] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (27):
+ - AntiDrain (1.0), AntiHealthIndicator (2.5.1), AuctionHouse (1.5.8), Chunky (1.4.40), Citizens (2.0.41-SNAPSHOT (build 4093)), CombatTag (2.0.1), CoreProtect (25.0), DecentHolograms (2.10.2), Essentials (2.22.1), GSit (3.9.0), GriefPrevention (16.18.7), GrimAC (2.3.75-509db82), InvSeePlusPlus (0.31.25), LuckPerms (5.5.96), Maintenance (5.1.0), PlaceholderAPI (2.12.3), ShieldStunFix (2.0.0), Shopkeepers (2.28.1), SintasCore (1.0.0-SNAPSHOT), SkinsRestorer (15.12.7), SuperVanish (6.3.0), Vault (2.21.0), ViaVersion (5.13.2), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc), packetevents (2.15.1), voicechat (2.6.25)
+[15:19:28] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[15:19:30] [ServerMain/INFO]: Loaded 1470 recipes
+[15:19:30] [ServerMain/INFO]: Loaded 1584 advancements
+[15:19:30] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[15:19:30] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 375.0ms
+[15:19:30] [Server thread/INFO]: Starting minecraft server version 1.21.11
+[15:19:30] [Server thread/INFO]: Loading properties
+[15:19:30] [Server thread/INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[15:19:30] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[15:19:30] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[15:19:30] [Server thread/INFO]: Using 4 threads for Netty based IO
+[15:19:30] [Server thread/INFO]: [MoonriseCommon] Paper is using 5 worker threads, 1 I/O threads
+[15:19:31] [Server thread/INFO]: Default game type: SURVIVAL
+[15:19:31] [Server thread/INFO]: Generating keypair
+[15:19:31] [Server thread/INFO]: Starting Minecraft server on *:25565
+[15:19:31] [Server thread/INFO]: Paper: Using Java compression from Velocity.
+[15:19:31] [Server thread/INFO]: Paper: Using Java cipher from Velocity.
+[15:19:31] [Server thread/ERROR]: [ModernPluginLoadingStrategy] Could not load 'plugins\ExcellentCrates-7.4.0.jar' in 'plugins'
+org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins: [nightcore]. Please download and install these plugins to run 'ExcellentCrates'.
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:82) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:38) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:39) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at org.bukkit.craftbukkit.CraftServer.loadPlugins(CraftServer.java:555) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:320) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1253) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:388) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loading 4 libraries... please wait
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loaded library D:\Server\SintasSMP\libraries\ch\ethz\globis\phtree\phtree\2.8.2\phtree-2.8.2.jar
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loaded library D:\Server\SintasSMP\libraries\org\joml\joml\1.10.8\joml-1.10.8.jar
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loaded library D:\Server\SintasSMP\libraries\it\unimi\dsi\fastutil\8.5.16\fastutil-8.5.16.jar
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loaded library D:\Server\SintasSMP\libraries\team\unnamed\mocha\3.0.0\mocha-3.0.0.jar
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loaded library D:\Server\SintasSMP\libraries\org\javassist\javassist\3.30.2-GA\javassist-3.30.2-GA.jar
+[15:19:32] [Server thread/INFO]: [SpigotLibraryLoader] [Citizens] Loaded library D:\Server\SintasSMP\libraries\org\jetbrains\annotations\24.0.1\annotations-24.0.1.jar
+[15:19:33] [Server thread/INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+[15:19:33] [Server thread/INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library D:\Server\SintasSMP\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+[15:19:33] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.13.2
+[15:19:33] [Server thread/INFO]: [ViaVersion] ViaVersion 5.13.2 is now loaded. Registering protocol transformers and injecting...
+[15:19:34] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[15:19:34] [Server thread/INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.96
+[15:19:34] [Server thread/INFO]: [LuckPerms] Loading configuration...
+[15:19:34] [Server thread/INFO]: [Vault] Loading server plugin Vault v2.21.0
+[15:19:34] [Server thread/INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.7-beta-01+113916974
+[15:19:35] [Server thread/INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@3768a2a5]
+[15:19:35] [Server thread/INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.17+2370-e42d8bc
+[15:19:35] [Server thread/INFO]: [packetevents] Loading server plugin packetevents v2.15.1
+[15:19:35] [Server thread/INFO]: [packetevents] Loading packetevents...
+[15:19:36] [Server thread/INFO]: [packetevents] Loading block mappings for V_26_4/24...
+[15:19:37] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_26_4/24 in 329.5132ms
+[15:19:37] [Server thread/INFO]: [packetevents] Loaded packetevents v2.15.1
+[15:19:37] [Server thread/INFO]: [Essentials] Loading server plugin Essentials v2.22.1
+[15:19:37] [Server thread/INFO]: [GriefPrevention] Loading server plugin GriefPrevention v16.18.7
+[15:19:37] [Server thread/INFO]: [CombatTag] Loading server plugin CombatTag v2.0.1
+[15:19:37] [Server thread/INFO]: [Citizens] Loading server plugin Citizens v2.0.41-SNAPSHOT (build 4093)
+[15:19:37] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
+[15:19:37] [Server thread/INFO]: [voicechat] Loading server plugin voicechat v2.6.25
+[15:19:37] [Server thread/INFO]: [Veinminer] Loading server plugin Veinminer v2.14.1
+[15:19:37] [Server thread/INFO]: [Veinminer] Detected platform: Paper
+[15:19:38] [Server thread/INFO]: [Typewriter] Loading server plugin Typewriter v0.9.0-beta-177
+[15:19:38] [Server thread/INFO]: [SuperVanish] Loading server plugin SuperVanish v6.3.0
+[15:19:38] [Server thread/INFO]: [SkinsRestorer] Loading server plugin SkinsRestorer v15.12.7
+[15:19:38] [Server thread/INFO]: [SintasCore] Loading server plugin SintasCore v1.0.0-SNAPSHOT
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Loading server plugin Shopkeepers v2.28.1
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Compatibility provider loaded: 1_21_R9_paper
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Paper compatibility provider loaded.
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Loading config.
+[15:19:38] [Server thread/WARN]: [Shopkeepers] Config: Invalid living entity type name in 'enabled-living-shops': SULFUR_CUBE
+[15:19:38] [Server thread/WARN]: [Shopkeepers] Config: All existing entity type names can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Loading language file: language-en-default.yml
+[15:19:38] [Server thread/WARN]: [Shopkeepers] Config: Invalid living entity type name in 'enabled-living-shops': SULFUR_CUBE
+[15:19:38] [Server thread/WARN]: [Shopkeepers] Config: All existing entity type names can be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Registering WorldGuard flag 'allow-shop'.
+[15:19:38] [Server thread/INFO]: [Shopkeepers] Registering defaults.
+[15:19:39] [Server thread/INFO]: [Shopkeepers] Loaded all plugin classes (446 ms).
+[15:19:39] [Server thread/INFO]: [ShieldStunFix] Loading server plugin ShieldStunFix v2.0.0
+[15:19:39] [Server thread/INFO]: [InvSee++] Loading server plugin InvSeePlusPlus v0.31.25
+[15:19:39] [Server thread/INFO]: [GSit] Loading server plugin GSit v3.9.0
+[15:19:39] [Server thread/INFO]: [GrimAC] Loading server plugin GrimAC v2.3.75-509db82
+[15:19:39] [Server thread/INFO]: [GrimAC] Loading PacketEvents...
+[15:19:39] [Server thread/INFO]: [packetevents] Loading packetevents...
+[15:19:40] [Server thread/INFO]: [packetevents] Loading block mappings for V_26_4/24...
+[15:19:40] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_26_4/24 in 295.6692ms
+[15:19:41] [Server thread/INFO]: [packetevents] Loaded packetevents v2.15.2+fd38b82-SNAPSHOT for GrimAC
+[15:19:41] [pool-20-thread-1/INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
+[15:19:41] [Server thread/INFO]: [emotecraft] Loading server plugin emotecraft v3.2.0-b.build.176
+[15:19:41] [pool-20-thread-1/INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 227.1453ms
+[15:19:41] [Server thread/INFO]: [Emotecraft] Loading Emotecraft as a paper plugin...
+[15:19:41] [Server thread/INFO]: [EconomyShopGUI] Loading server plugin EconomyShopGUI v7.4.0
+[15:19:41] [Server thread/INFO]: [DecentHolograms] Loading server plugin DecentHolograms v2.10.2
+[15:19:41] [Server thread/INFO]: [CoreProtect] Loading server plugin CoreProtect v25.0
+[15:19:41] [Server thread/INFO]: [Chunky] Loading server plugin Chunky v1.4.40
+[15:19:41] [Server thread/INFO]: [AuctionHouse] Loading server plugin AuctionHouse v1.5.8
+[15:19:41] [Server thread/INFO]: [AntiHealthIndicator] Loading server plugin AntiHealthIndicator v2.5.1
+[15:19:41] [Server thread/INFO]: [AntiDrain] Loading server plugin AntiDrain v1.0
+[15:19:41] [Server thread/INFO]: [AdvancedServerList] Loading server plugin AdvancedServerList v5.9.1
+[15:19:41] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[15:19:41] [Server thread/INFO]: [LuckPerms] Enabling LuckPerms v5.5.96
+[15:19:41] [Server thread/INFO]:         __    
+[15:19:41] [Server thread/INFO]:   |    |__)   LuckPerms v5.5.96
+[15:19:41] [Server thread/INFO]:   |___ |      Running on Bukkit - Paper
+[15:19:41] [Server thread/INFO]: 
+[15:19:42] [Server thread/INFO]: [LuckPerms] Loading storage provider... [H2]
+[15:19:42] [Server thread/INFO]: [LuckPerms] Loading internal permission managers...
+[15:19:42] [Server thread/INFO]: [LuckPerms] Performing initial data load...
+[15:19:42] [Server thread/INFO]: [LuckPerms] Successfully enabled. (took 1230ms)
+[15:19:42] [Server thread/INFO]: [Vault] Enabling Vault v2.21.0
+[15:19:42] [Server thread/INFO]: [Vault] Enabled Version 2.21.0
+[15:19:42] [Server thread/INFO]: [LuckPerms] Registered Vault permission & chat hook.
+[15:19:42] [Server thread/INFO]: [WorldEdit] Enabling WorldEdit v7.4.7-beta-01+113916974
+[15:19:42] [Server thread/INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+[15:19:43] [Server thread/INFO]: WEPIF: Vault detected! Using Vault for permissions
+[15:19:43] [Server thread/INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
+[15:19:43] [Server thread/INFO]: [Veinminer] Enabling Veinminer v2.14.1
+[15:19:43] [Server thread/INFO]: [SkinsRestorer] Enabling SkinsRestorer v15.12.7
+[15:19:44] [DefaultDispatcher-worker-1/INFO]: [de.miraculixx.veinminer.Veinminer] veinminer is up to date
+[15:19:44] [Server thread/INFO]: [SkinsRestorer] Running on Minecraft 1.21.11.
+[15:19:44] [Server thread/INFO]: [SkinsRestorer] Using paper join listener!
+[15:19:44] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: skinsrestorer [15.12.7]
+[15:19:44] [Server thread/INFO]: [SkinsRestorer] PlaceholderAPI expansion registered!
+[15:19:44] [Server thread/INFO]: Preparing level "world"
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer] ----------------------------------------------
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     +===================+
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     |   SkinsRestorer   |
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     |-------------------|
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     |  Standalone Mode  |
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     +===================+
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer] ----------------------------------------------
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     Version: 15.12.7
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     Commit: 14fdec7
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer]     This is the latest version!
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer] ----------------------------------------------
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer] Do you have issues? Read our troubleshooting guide: https://skinsrestorer.net/docs/troubleshooting
+[15:19:45] [Folia Async Scheduler Thread #1/INFO]: [SkinsRestorer] Want to support SkinsRestorer or receive priority support? Become a supporter: https://skinsrestorer.net/pricing
+[15:19:45] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[15:19:45] [Server thread/INFO]: Preparing spawn area: 100%
+[15:19:45] [Server thread/INFO]: Prepared spawn area in 3 ms
+[15:19:45] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[15:19:45] [Server thread/INFO]: Prepared spawn area in 1 ms
+[15:19:45] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[15:19:45] [Server thread/INFO]: Prepared spawn area in 1 ms
+[15:19:45] [Server thread/INFO]: Done preparing level "world" (0.843s)
+[15:19:45] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.13.2
+[15:19:45] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.11 (774)
+[15:19:45] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[15:19:45] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[15:19:46] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: vaultunlocked [2.13.1]
+[15:19:46] [Server thread/INFO]: [WorldGuard] Enabling WorldGuard v7.0.17+2370-e42d8bc
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world) Lighters are PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world'
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
+[15:19:46] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
+[15:19:46] [Server thread/INFO]: [WorldGuard] Loading region data...
+[15:19:46] [Server thread/INFO]: [packetevents] Enabling packetevents v2.15.1
+[15:19:46] [packetevents-update-check-thread/INFO]: [packetevents] Checking for updates, please wait...
+[15:19:46] [Server thread/INFO]: [Essentials] Enabling Essentials v2.22.1
+[15:19:46] [packetevents-update-check-thread/INFO]: [packetevents] You are running the latest release: 2.15.1
+[15:19:47] [Server thread/INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
+[15:19:47] [Server thread/INFO]: [Essentials] No kits found to migrate.
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Modern (Registry-based) PatternType Provider as the provider for PatternTypeProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
+[15:19:47] [Server thread/INFO]: [Essentials] Loaded 49768 items from items.json.
+[15:19:47] [Server thread/INFO]: [Essentials] Using locale en_NZ
+[15:19:47] [Server thread/INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
+[15:19:47] [Server thread/INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
+[15:19:47] [Server thread/INFO]: [Essentials] Using Vault based permissions (LuckPerms)
+[15:19:47] [Server thread/INFO]: [GriefPrevention] Enabling GriefPrevention v16.18.7
+[15:19:47] [Server thread/INFO]: [GriefPrevention] Finished loading configuration.
+[15:19:47] [Server thread/INFO]: [GriefPrevention] 0 total claims loaded.
+[15:19:47] [Server thread/INFO]: [GriefPrevention] Customizable messages loaded.
+[15:19:47] [Server thread/INFO]: [GriefPrevention] Successfully hooked into WorldGuard.
+[15:19:47] [Server thread/INFO]: [GriefPrevention] Finished loading data (File Mode).
+[15:19:47] [Server thread/INFO]: [GriefPrevention] Boot finished.
+[15:19:47] [Server thread/INFO]: [CombatTag] Enabling CombatTag v2.0.1
+[15:19:47] [Server thread/INFO]: [CombatTag] PlaceholderAPI found, enabling placeholders.
+[15:19:47] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: ct [1]
+[15:19:47] [Server thread/INFO]: [Citizens] Enabling Citizens v2.0.41-SNAPSHOT (build 4093)
+[15:19:48] [Server thread/INFO]: [Citizens] Loaded 2 templates.
+[15:19:48] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: citizens [1.0.0]
+[15:19:48] [Server thread/INFO]: [Citizens] Loaded economy handling via Vault.
+[15:19:48] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
+[15:19:48] [Server thread/INFO]: [voicechat] Enabling voicechat v2.6.25
+[15:19:48] [Server thread/INFO]: [voicechat] Initializing compatibility for version 1.21.11-R0.1
+[15:19:48] [Server thread/INFO]: [voicechat] Compatibility version 20
+[15:19:48] [Server thread/INFO]: [voicechat] Successfully initialized commodore command completion
+[15:19:48] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: voicechat [2.6.25]
+[15:19:48] [Server thread/INFO]: [voicechat] Successfully registered PlaceholderAPI expansion
+[15:19:48] [Server thread/INFO]: [voicechat] Successfully added ViaVersion mappings
+[15:19:48] [Server thread/INFO]: [Typewriter] Enabling Typewriter v0.9.0-beta-177
+[15:19:48] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: typewriter [0.9.0-beta-177]
+[15:19:48] [Server thread/INFO]: [SuperVanish] Enabling SuperVanish v6.3.0
+[15:19:48] [Server thread/INFO]: [SuperVanish] Please install ProtocolLib to be able to use all SuperVanish features: https://www.spigotmc.org/resources/protocollib.1997/
+[15:19:48] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: supervanish [6.3.0]
+[15:19:48] [Server thread/INFO]: [SuperVanish] Hooked into PlaceholderAPI
+[15:19:48] [Server thread/INFO]: [SuperVanish] Hooked into Essentials
+[15:19:48] [Server thread/INFO]: [SuperVanish] Hooked into Citizens
+[15:19:48] [Server thread/INFO]: [SintasCore] Enabling SintasCore v1.0.0-SNAPSHOT
+[15:19:48] [Server thread/INFO]: [SintasCore] Database wallet SQLite siap: wallets.db
+[15:19:48] [Server thread/INFO]: [SintasCore] Database bounty SQLite siap: bounty.db
+[15:19:48] [Server thread/INFO]: [SintasCore] Hook CombatTag aktif untuk validasi skill.
+[15:19:48] [Server thread/INFO]: [SintasCore] Loaded 0 waystone(s) from waystones.db.
+[15:19:48] [Server thread/INFO]: [SintasCore] Faction SQLite database ready: fraksi.db
+[15:19:48] [Server thread/INFO]: [SintasCore] Loaded 0 factions from SQLite.
+[15:19:48] [Server thread/INFO]: [SintasCore] Database reports SQLite ready: reports.db
+[15:19:48] [Server thread/INFO]: [SintasCore] Database codes SQLite ready: codes.db
+[15:19:48] [Server thread/INFO]: [SintasCore] Database membership SQLite ready: membership.db
+[15:19:48] [Server thread/INFO]: [SintasCore] Hook LuckPerms rank & prefix aktif untuk Tab List.
+[15:19:48] [Server thread/INFO]: [SintasCore] Overriding alias '/sc' from 'subdivideclaims' to SintasCore.
+[15:19:49] [Server thread/INFO]: [SintasCore] Menghapus 13 resep terlarang: [minecraft:gold_block, minecraft:gold_ingot_from_gold_block, minecraft:gold_ingot_from_nuggets, minecraft:raw_gold_block, minecraft:tnt_minecart, minecraft:gold_ingot_from_smelting_deepslate_gold_ore, minecraft:gold_ingot_from_smelting_gold_ore, minecraft:gold_ingot_from_smelting_nether_gold_ore, minecraft:gold_ingot_from_smelting_raw_gold, minecraft:gold_ingot_from_blasting_deepslate_gold_ore, minecraft:gold_ingot_from_blasting_gold_ore, minecraft:gold_ingot_from_blasting_nether_gold_ore, minecraft:gold_ingot_from_blasting_raw_gold]
+[15:19:49] [Server thread/INFO]: [SintasCore] Mendaftarkan 5 resep custom: [sintascore:custom_golden_apple, sintascore:custom_cobweb, sintascore:custom_breeze_rod, sintascore:custom_ender_chest, sintascore:custom_anvil]
+[15:19:49] [Server thread/INFO]: [SintasCore] Hook Vault Economy aktif: Gold /wallet = Balance (priority: Highest).
+[15:19:49] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: sintascore [1.0.0-SNAPSHOT]
+[15:19:49] [Server thread/INFO]: [SintasCore] Hook PlaceholderAPI aktif (identifier: sintascore).
+[15:19:49] [Server thread/INFO]: [SintasCore] SintasCore aktif (tahap 1-9).
+[15:19:49] [Server thread/INFO]: [Shopkeepers] Enabling Shopkeepers v2.28.1
+[15:19:49] [Server thread/INFO]: [Shopkeepers] Citizens found: Enabling NPC shopkeepers.
+[15:19:49] [Server thread/INFO]: [ShieldStunFix] Enabling ShieldStunFix v2.0.0
+[15:19:49] [Server thread/INFO]: [InvSee++] Enabling InvSeePlusPlus v0.31.25
+[15:19:49] [Server thread/INFO]: [InvSee++] Detected server software: Paper version 1.21.11
+[15:19:49] [Server thread/INFO]: [GSit] Enabling GSit v3.9.0
+[15:19:49] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: gsit [3.9.0]
+[15:19:49] [Server thread/INFO]: [WorldGuard] Registering session handler dev.geco.gsit.link.worldguard.RegionFlagHandler
+[15:19:49] [Server thread/INFO]: [GSit] The plugin was successfully enabled.
+[15:19:49] [Server thread/INFO]: [GSit] Link with PlaceholderAPI successful!
+[15:19:49] [Server thread/INFO]: [GSit] Link with WorldGuard successful!
+[15:19:49] [Server thread/INFO]: [GrimAC] Enabling GrimAC v2.3.75-509db82
+[15:19:49] [Server thread/INFO]: [GrimAC] Registering packets...
+[15:19:49] [Server thread/INFO]: [GrimAC] Registering tick schedulers...
+[15:19:49] [Server thread/INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_violations (violations): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_checks (checks): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:verbose_schemas (verbose_schemas): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_settings (settings): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_sessions (sessions): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_players (players): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:server_startups (server_startups): 0 migration(s)
+[15:19:49] [Server thread/INFO]: [grim-datastore] [grim-datastore] storage initialized: 1 backend(s), 7 route(s) installed
+[15:19:49] [Server thread/INFO]: [grim-datastore] [grim-datastore] storage startup claimed: serverName='ChangeMe' instanceId=9e0d7532-7984-4988-bfce-c79b7d41f234 startupId=438c9aff-164f-4afc-bb61-c228a90b2fb4 fence=a04556b4-7422-4341-b993-c88fb786b792.
+[15:19:49] [Server thread/INFO]: [grim-datastore] [grim-datastore] History retention is configured but disabled; set database.retention.enabled: true to delete sessions older than 90 days and violations older than 365 days
+[15:19:49] [Server thread/INFO]: [GrimAC] LuckPerms detected
+[15:19:49] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: grim [2.3.75-509db82]
+[15:19:49] [Server thread/INFO]: [emotecraft] Enabling emotecraft v3.2.0-b.build.176
+[15:19:49] [Server thread/INFO]: [EconomyShopGUI] Enabling EconomyShopGUI v7.4.0
+[15:19:49] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Initializing paper meta...
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Using lang-en.yml as language file
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Completed loading 5 section configs from /sections/
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Completed loading 5 shop configs from /shops/
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Updating Shop settings...
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Successfully hooked into Vault and using SintasCore Wallet as economy provider
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Completed loading 1 economy provider(s) for all 3 shop sections.
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Using minecraft version 1.21.11...
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Spawner provider set to AUTO in config
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Automatically searching for compatible spawner provider....
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Failed to automatically find compatible spawner provider, using default...
+[15:19:50] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: esgui [1.1.0]
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Debug mode is enabled.
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Loading all items...
+[15:19:50] [Server thread/INFO]: [EconomyShopGUI] [INFO]: Initialized - Took 411ms to complete
+[15:19:50] [Server thread/INFO]: [DecentHolograms] Enabling DecentHolograms v2.10.2
+[15:19:50] [Server thread/INFO]: [DecentHolograms] Detected PAPER 1.21.11, using NMS module paper_v1_21_R7.
+[15:19:50] [Server thread/INFO]: [DecentHolograms] Loading default attribute values...
+[15:19:50] [Server thread/INFO]: [DecentHolograms] Loaded 23 default attribute values!
+[15:19:50] [Server thread/INFO]: [DecentHolograms] Loading displays...
+[15:19:50] [Server thread/INFO]: [DecentHolograms] Loaded 0 displays!
+[15:19:50] [Server thread/INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+[15:19:50] [Server thread/INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+[15:19:50] [Server thread/INFO]: [NBTAPI] [NBTAPI] Using the plugin 'DecentHolograms' to create a bStats instance!
+[15:19:50] [Server thread/INFO]: [DecentHolograms] NBT-API loaded successfully.
+[15:19:50] [Server thread/INFO]: [CoreProtect] Enabling CoreProtect v25.0
+[15:19:52] [Server thread/INFO]: [CoreProtect] CoreProtect Community Edition has been successfully enabled! 
+[15:19:52] [Server thread/INFO]: [CoreProtect] Using DuckDB for data storage.
+[15:19:52] [Server thread/INFO]: --------------------
+[15:19:52] [Server thread/INFO]: [CoreProtect] Enjoy CoreProtect? Join our Discord!
+[15:19:52] [Server thread/INFO]: [CoreProtect] Discord: www.coreprotect.net/discord/
+[15:19:52] [Server thread/INFO]: --------------------
+[15:19:52] [Server thread/INFO]: [Chunky] Enabling Chunky v1.4.40
+[15:19:52] [Server thread/INFO]: [AuctionHouse] Enabling AuctionHouse v1.5.8
+[15:19:52] [Server thread/INFO]: [AuctionHouse] Legacy economy plugin found: SintasCore Wallet
+[15:19:52] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: auctionhouse [1.5.8]
+[15:19:52] [Server thread/INFO]: [AuctionHouse] PlaceholderAPI expansion registered.
+[15:19:52] [Server thread/INFO]: [AuctionHouse] AuctionHouse enabled in 241ms
+[15:19:52] [Server thread/INFO]: [AntiHealthIndicator] Enabling AntiHealthIndicator v2.5.1
+[15:19:52] [Server thread/INFO]: [AntiDrain] Enabling AntiDrain v1.0
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] Enabling AdvancedServerList v5.9.1
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] Registering internal Placeholders...
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] Starting AdvancedServerList v5.9.1...
+[15:19:52] [Server thread/INFO]: [AdvancedServerList]      __      _______ ___
+[15:19:52] [Server thread/INFO]: [AdvancedServerList]     /\ \    / ____|_| | |
+[15:19:52] [Server thread/INFO]: [AdvancedServerList]    /  \ \  | (_(___ | | |
+[15:19:52] [Server thread/INFO]: [AdvancedServerList]   / /\ \ \  \___ \ \| | |
+[15:19:52] [Server thread/INFO]: [AdvancedServerList]  / ____ \ \ ____) | | |_|____
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] /_/_/  \_\_\_____/_/|______|_|
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] 
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] Merry Christmas!
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] 
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] Platform: Paper (ID: papermc:paper, Version: 1.21.11, Build: 133)
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] 
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] [-] Loading profiles...
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] [✓] Successfully loaded 1 profile(s)!
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] [-] Loading local images as Favicons...
+[15:19:52] [Server thread/INFO]: [AdvancedServerList] [✓] Loaded 0 local Favicon(s).
+[15:19:53] [Server thread/INFO]: [AdvancedServerList] [✓] Loaded Command /advancedserverlist!
+[15:19:53] [Server thread/INFO]: [AdvancedServerList] [✓] Loaded 1 players into cache!
+[15:19:53] [Server thread/INFO]: [AdvancedServerList] [✓] AdvancedServerList is ready!
+[15:19:53] [AdvancedServerList-UpdateThread/INFO]: [AdvancedServerList] [-] Looking for an update...
+[15:19:53] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: asl [5.9.1]
+[15:19:53] [Server thread/INFO]: [spark] Starting background profiler...
+[15:19:53] [Server thread/INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] =======================================================================
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] You are running an outdated version of AdvancedServerList!
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Your version: 5.9.1
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Modrinth:     6.0.0-b4
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] WARNING!
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] This is a beta version and may contain breaking changes and/or bugs!
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Download the latest version from here:
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] https://modrinth.com/plugin/advancedserverlist/version/V5nwDcJ4
+[15:19:53] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] =======================================================================
+[15:19:53] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[15:19:53] [Server thread/INFO]: 0 placeholder hook(s) registered!
+[15:19:53] [Server thread/INFO]: Running delayed init tasks
+[15:19:53] [Server thread/INFO]: [Essentials] Essentials found a compatible payment resolution method: Vault Compatibility Layer (v2.21.0)!
+[15:19:53] [Craft Scheduler Thread - 1 - Essentials/INFO]: [Essentials] Fetching version information...
+[15:19:53] [Craft Scheduler Thread - 2 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[15:19:54] [Server thread/INFO]: [Typewriter] 
+---------------{ No Extensions Found }---------------
+
+No extension jars were found or loaded.
+You should always have at least the BasicExtension loaded.
+
+--------------------------------------------------
+[15:19:54] [Server thread/INFO]: [Typewriter] Loaded 0 entries from 0 pages.
+[15:19:54] [Server thread/INFO]: [Typewriter] Loaded 0 entry listeners
+[15:19:54] [Craft Scheduler Thread - 0 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+[15:19:54] [Server thread/INFO]: Grim Version: 2.3.75-509db82
+[15:19:54] [Server thread/INFO]: [CoreProtect] WorldEdit logging successfully initialized.
+[15:19:54] [Server thread/INFO]: [de.miraculixx.veinminer.Veinminer] All events enabled!
+[15:19:54] [Server thread/INFO]: [de.miraculixx.veinminer.Veinminer] Veinminer sends anonymous usage statistics once a day (versions, settings, amounts). Opt out with "metrics": false in plugins\Veinminer\settings.json
+[15:19:55] [Server thread/INFO]: [Citizens] Loaded 8 NPCs.
+[15:19:56] [Server thread/INFO]: Done (37.175s)! For help, type "help"
+[15:19:56] [Server thread/INFO]: [voicechat] Loading plugins
+[15:19:56] [Server thread/INFO]: [voicechat] Loaded 0 plugin(s)
+[15:19:56] [Server thread/INFO]: [voicechat] Initializing plugins
+[15:19:56] [Server thread/INFO]: [voicechat] Initialized 0 plugin(s)
+[15:19:56] [VoiceChatServerThread/INFO]: [voicechat] Voice chat server started at port 24454
+[15:19:56] [Paper Async Task Handler Thread - 1/WARN]: *************************************************************************************
+[15:19:56] [Paper Async Task Handler Thread - 1/WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[15:19:56] [Paper Async Task Handler Thread - 1/WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[15:19:56] [Paper Async Task Handler Thread - 1/WARN]: It is recommended that you update as soon as possible
+[15:19:56] [Paper Async Task Handler Thread - 1/WARN]: https://papermc.io/downloads/paper
+[15:19:56] [Paper Async Task Handler Thread - 1/WARN]: *************************************************************************************
+[15:19:56] [Craft Scheduler Thread - 8 - GrimAC/INFO]: New GrimAC version found! Version 2.3.75-e3201a0 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[15:19:58] [User Authenticator #0/INFO]: UUID of player Sxnflower is c9222d90-c918-4868-a3ba-7f69ada86d3b
+[15:19:58] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, SuperVanish, Maintenance, GriefPrevention, WorldGuard]
+[15:20:00] [Server thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[15:20:00] [Server thread/INFO]: Sxnflower joined the game
+[15:20:00] [Server thread/INFO]: Sxnflower[/127.0.0.1:53538] logged in with entity id 34 at ([world]-727.5175270896702, 86.93554621798883, 641.0503823939437)
+[15:20:00] [Server thread/INFO]: [voicechat] Received secret request of Sxnflower (20)
+[15:20:00] [Server thread/INFO]: [voicechat] Sent secret to Sxnflower
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Lumberjack, uuid=d6a1f97a-77c4-2c11-8dca-16833f7d5b3e} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Claim Bounty, uuid=78d7984a-2a8c-214c-a2b9-d01eb8075eba} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Farmer, uuid=4ef05f5f-392c-2576-a692-f58e5f9aaafa} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Redeemer, uuid=59d18c69-0552-23c8-9878-2cb6d57c229f} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Faction Master, uuid=ed92381e-b082-2090-a307-bb518235f270} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Miner, uuid=82a27c6c-96c9-2b0c-9e88-62dc14e7e81e} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Auction, uuid=5c610a0f-8e65-2044-a995-7bfd5bd6f8ee} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [Server thread/ERROR]: [Emotecraft] Player PlayerNPC{name=Kits, uuid=4b835d8e-9b40-289b-b469-c98aba53112d} never joined. If it is a fake player, the fake-player plugin forgot to fire join event.
+[15:20:01] [VoiceChatPacketProcessingThread/INFO]: [voicechat] Successfully authenticated player c9222d90-c918-4868-a3ba-7f69ada86d3b
+[15:20:02] [VoiceChatPacketProcessingThread/INFO]: [voicechat] Successfully validated connection of player c9222d90-c918-4868-a3ba-7f69ada86d3b
+[15:20:02] [VoiceChatPacketProcessingThread/INFO]: [voicechat] Player Sxnflower (c9222d90-c918-4868-a3ba-7f69ada86d3b) successfully connected to voice chat
+[15:20:06] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:20:52] [grim-storage-recovery-sweep/WARN]: [grim-datastore] [grim-datastore] recovered startupId=b07d2e36-b775-4fdf-b8ef-fe62147b2ae7 serverName='ChangeMe' and closed 1 open session(s).
+[15:20:52] [grim-storage-recovery-sweep/WARN]: [grim-datastore] [grim-datastore] recovery sweep closed 1 open session(s) from stale startup rows
+[15:21:15] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 1
+[15:21:18] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:21:28] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:21:39] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:21:41] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:21:46] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:21:47] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:21:49] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:21:56] [Server thread/INFO]: [Sxnflower: Set own game mode to Survival Mode]
+[15:22:07] [Server thread/INFO]: Sxnflower issued server command: /sc bounty set Sxnflower 0
+[15:22:10] [Server thread/INFO]: Sxnflower was slain by Zombie
+[15:22:27] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:22:27] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:22:28] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:22:28] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:22:29] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:22:29] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:22:35] [Server thread/INFO]: Sxnflower issued server command: /kill @s
+[15:22:59] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:23:06] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:23:25] [Server thread/INFO]: [Sxnflower: Set own game mode to Creative Mode]
+[15:23:32] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:24:39] [Server thread/INFO]: Sxnflower issued server command: /sc bounty set Sxnflower 0
+[15:24:57] [Server thread/INFO]: Sxnflower issued server command: /pvp
+[15:26:00] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:26:46] [Server thread/INFO]: Sxnflower issued server command: /s
+[15:26:49] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:26:52] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:28:40] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:28:40] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:28:40] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:28:42] [Server thread/INFO]: Sxnflower issued server command: /sc bounty add Sxnflower 250
+[15:29:00] [Server thread/INFO]: [Sxnflower: Set own game mode to Survival Mode]
+[15:29:01] [Server thread/INFO]: [Sxnflower: Set own game mode to Creative Mode]
+[15:30:54] [Server thread/INFO]: Sxnflower issued server command: /sc openfraksi Sxnflower
+[15:30:55] [Server thread/INFO]: Sxnflower issued server command: /sc openclaim Sxnflower
+[15:31:05] [Server thread/INFO]: Sxnflower issued server command: /sc openclaim Sxnflower
+[15:31:13] [Server thread/INFO]: Sxnflower issued server command: /sc openclaim Sxnflower
+[15:31:17] [Server thread/INFO]: Sxnflower issued server command: /sc openkits Sxnflower
+[15:31:45] [Server thread/INFO]: Sxnflower issued server command: /bounty
+[15:32:00] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:35:27] [Server thread/INFO]: Sxnflower issued server command: /skill
+[15:36:59] [Server thread/INFO]: Sxnflower issued server command: /sc openkits Sxnflower
+[15:37:00] [Server thread/INFO]: Sxnflower issued server command: /sc openclaim Sxnflower
+[15:37:01] [Server thread/INFO]: Sxnflower issued server command: /sc openfraksi Sxnflower
+[15:37:01] [Server thread/INFO]: Sxnflower issued server command: /sc openredeem Sxnflower
+[15:37:03] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:37:04] [Server thread/INFO]: [Essentials] Created a User for Miner (82a27c6c-96c9-2b0c-9e88-62dc14e7e81e) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:37:10] [Server thread/INFO]: Sxnflower issued server command: /npc attribute
+[15:37:20] [Server thread/INFO]: Sxnflower issued server command: /npc select
+[15:37:31] [Server thread/INFO]: Sxnflower issued server command: /npc sound -n
+[15:37:35] [Server thread/INFO]: Sxnflower issued server command: /npc sound -s
+[15:37:44] [Server thread/INFO]: Sxnflower issued server command: /npc sound --hurt
+[15:38:31] [Server thread/INFO]: Sxnflower issued server command: /npc sound --hurt item.armor.equip_gold
+[15:38:31] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:38:35] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:38:36] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:38:36] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:38:37] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:38:59] [Server thread/INFO]: Sxnflower issued server command: /npc playsound --to UI --at
+[15:39:01] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:39:02] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:39:03] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:39:03] [Server thread/INFO]: Sxnflower issued server command: /ah
+[15:39:04] [Server thread/INFO]: Sxnflower issued server command: /ah
+[15:39:04] [Server thread/INFO]: Sxnflower issued server command: /sc openkits Sxnflower
+[15:39:06] [Server thread/INFO]: Sxnflower issued server command: /sc openfraksi Sxnflower
+[15:39:06] [Server thread/INFO]: Sxnflower issued server command: /sc openredeem Sxnflower
+[15:39:10] [Server thread/INFO]: Sxnflower issued server command: /sc openredeem Sxnflower
+[15:39:10] [Server thread/INFO]: Sxnflower issued server command: /sc openredeem Sxnflower
+[15:39:11] [Server thread/INFO]: Sxnflower issued server command: /sc openredeem Sxnflower
+[15:39:17] [Server thread/INFO]: [Essentials] Created a User for Claim Bounty (78d7984a-2a8c-214c-a2b9-d01eb8075eba) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:41:17] [Server thread/INFO]: [Essentials] Created a User for Auction (5c610a0f-8e65-2044-a995-7bfd5bd6f8ee) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:41:19] [Server thread/INFO]: Sxnflower issued server command: /shop Farming
+[15:42:47] [Server thread/INFO]: Sxnflower issued server command: /shop Farming
+[15:42:47] [Server thread/INFO]: Sxnflower issued server command: /shop Wood
+[15:42:53] [Server thread/INFO]: Sxnflower issued server command: /wallet
+[15:43:22] [Server thread/INFO]: Sxnflower issued server command: /lp user Sxnflower parent remove premium
+[15:43:37] [Server thread/INFO]: Sxnflower issued server command: /lp user Sxnflower parent remove regular
+[15:43:41] [Server thread/INFO]: Sxnflower issued server command: /lp user Sxnflower parent remove staff
+[15:43:45] [Server thread/INFO]: Sxnflower issued server command: /lp user Sxnflower parent remove booster
+[15:43:49] [Server thread/INFO]: Sxnflower issued server command: /wallet
+[15:43:55] [Server thread/INFO]: Made Sxnflower no longer a server operator
+[15:43:57] [Server thread/INFO]: Sxnflower issued server command: /wallet
+[15:43:58] [Server thread/INFO]: Sxnflower issued server command: /wallet
+[15:43:59] [Server thread/INFO]: Sxnflower issued server command: /shop Wood
+[15:44:01] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:44:01] [Server thread/INFO]: Sxnflower issued server command: /shop Farming
+[15:44:02] [Server thread/INFO]: Sxnflower issued server command: /shop Farming
+[15:44:02] [Server thread/INFO]: Sxnflower issued server command: /ah
+[15:44:10] [Server thread/INFO]: Sxnflower issued server command: /wallet
+[15:44:21] [Server thread/INFO]: Made Sxnflower a server operator
+[15:44:26] [Server thread/INFO]: [Essentials] Created a User for Faction Master (ed92381e-b082-2090-a307-bb518235f270) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:44:28] [Server thread/INFO]: [Essentials] Created a User for Kits (4b835d8e-9b40-289b-b469-c98aba53112d) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:44:31] [Server thread/INFO]: [Essentials] Created a User for Farmer (4ef05f5f-392c-2576-a692-f58e5f9aaafa) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:44:32] [Server thread/INFO]: [Essentials] Created a User for Lumberjack (d6a1f97a-77c4-2c11-8dca-16833f7d5b3e) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:44:32] [Server thread/INFO]: Sxnflower issued server command: /shop Wood
+[15:44:33] [Server thread/INFO]: Sxnflower issued server command: /shop Farming
+[15:44:35] [Server thread/INFO]: Sxnflower issued server command: /ah
+[15:44:36] [Server thread/INFO]: Sxnflower issued server command: /sc openclaim Sxnflower
+[15:46:01] [Server thread/INFO]: Sxnflower issued server command: /sc openfraksi Sxnflower
+[15:46:04] [Server thread/INFO]: Sxnflower issued server command: /sc openredeem Sxnflower
+[15:46:06] [Server thread/INFO]: [Essentials] Created a User for Redeemer (59d18c69-0552-23c8-9878-2cb6d57c229f) for non Bukkit type: net.citizensnpcs.nms.v1_21_R7.entity.EntityHumanNPC$PlayerNPC
+[15:46:19] [Server thread/INFO]: Sxnflower issued server command: /ah
+[15:46:20] [Server thread/INFO]: Sxnflower issued server command: /shop Mining
+[15:46:27] [Server thread/INFO]: Sxnflower issued server command: /shop Farming
+[15:47:08] [Server thread/INFO]: Sxnflower issued server command: /particle minecraft:block_crumble
+[15:47:21] [Server thread/INFO]: Sxnflower issued server command: /particle minecraft:dragon_breath
+[15:47:21] [Server thread/INFO]: [Sxnflower: Displaying particle minecraft:dragon_breath]
+[15:47:28] [Server thread/INFO]: Sxnflower issued server command: /particle minecraft:underwater
+[15:47:28] [Server thread/INFO]: [Sxnflower: Displaying particle minecraft:underwater]
+[15:47:34] [Server thread/INFO]: Sxnflower issued server command: /particle minecraft:crit
+[15:47:34] [Server thread/INFO]: [Sxnflower: Displaying particle minecraft:crit]
+[15:47:43] [Server thread/INFO]: Sxnflower issued server command: /particle minecraft:sonic_boom
+[15:47:43] [Server thread/INFO]: [Sxnflower: Displaying particle minecraft:sonic_boom]
+[15:48:07] [Server thread/INFO]: Sxnflower issued server command: /summon end_crystal ~ ~1 ~ {beam_target:[I;0,64,0]}
+[15:48:07] [Server thread/INFO]: [Sxnflower: Summoned new End Crystal]
+[15:48:14] [Server thread/INFO]: Sxnflower issued server command: /summon end_crystal ~ ~1 ~ {beam_target:[I;0,64,0]}
+[15:48:14] [Server thread/INFO]: [Sxnflower: Summoned new End Crystal]
+[15:48:25] [Server thread/INFO]: Sxnflower issued server command: /summon end_crystal ~ ~1 ~ {beam_target:[I;~,64,~]}
+[16:43:58] [Server thread/INFO]: Sxnflower lost connection: Disconnected
+[16:43:59] [Server thread/INFO]: [voicechat] Disconnecting client Sxnflower
+[16:43:59] [Server thread/INFO]: Sxnflower left the game
+[19:06:32] [User Authenticator #1/INFO]: UUID of player NoeiNon is 46c546d9-53de-4554-8c4c-202b9d5c3241
+[19:06:33] [Server thread/INFO]: NoeiNon joined the game
+[19:06:33] [Server thread/INFO]: NoeiNon[/127.0.0.1:63667] logged in with entity id 7929 at ([world]-719.7256404825212, 86.0, 609.8944221024865)
+[19:06:35] [Server thread/INFO]: [voicechat] Received secret request of NoeiNon (20)
+[19:06:35] [Server thread/INFO]: [voicechat] Sent secret to NoeiNon
+[19:06:35] [VoiceChatPacketProcessingThread/INFO]: [voicechat] Successfully authenticated player 46c546d9-53de-4554-8c4c-202b9d5c3241
+[19:06:36] [VoiceChatPacketProcessingThread/INFO]: [voicechat] Successfully validated connection of player 46c546d9-53de-4554-8c4c-202b9d5c3241
+[19:06:36] [VoiceChatPacketProcessingThread/INFO]: [voicechat] Player NoeiNon (46c546d9-53de-4554-8c4c-202b9d5c3241) successfully connected to voice chat
+[19:06:41] [Server thread/INFO]: NoeiNon issued server command: /skill
+[19:06:57] [Server thread/INFO]: NoeiNon has made the advancement [Monster Hunter]
+[19:07:07] [Server thread/INFO]: NoeiNon issued server command: /skill
+[19:07:12] [Server thread/INFO]: NoeiNon lost connection: Disconnected
+[19:07:12] [Server thread/INFO]: [voicechat] Disconnecting client NoeiNon
+[19:07:12] [Server thread/INFO]: NoeiNon left the game

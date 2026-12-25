@@ -1,0 +1,48 @@
+pages:
+  page1:
+    items:
+      '1':
+        material: WHEAT
+        stack-size: 64
+        buy: 24
+        sell: 2
+      '2':
+        material: CARROT
+        stack-size: 64
+        buy: 24
+        sell: 2
+      '3':
+        material: POTATO
+        stack-size: 64
+        buy: 24
+        sell: 2
+      '4':
+        material: SUGAR_CANE
+        stack-size: 64
+        buy: 32
+        sell: 1
+      '5':
+        material: PUMPKIN
+        stack-size: 64
+        buy: 36
+        sell: 1
+      '6':
+        material: MELON_SLICE
+        stack-size: 64
+        buy: 24
+        sell: 1
+      '7':
+        material: CACTUS
+        stack-size: 64
+        buy: 32
+        sell: 1
+      '8':
+        material: BAMBOO
+        stack-size: 64
+        buy: 24
+        sell: -1
+      '9':
+        material: SWEET_BERRIES
+        stack-size: 64
+        buy: 24
+        sell: 1

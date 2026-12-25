@@ -1,0 +1,126 @@
+# SintasCore Waystone Configuration
+# All chat messages are formatted via config.yml.
+# Reload safely with /sc reload.
+
+enabled: true
+
+# Teleport warmup duration in seconds (0 = instant teleport).
+warmup-seconds: 3
+
+# Post-teleport cooldown in seconds (0 = no cooldown).
+cooldown-seconds: 15
+
+# Apply Levitation during warmup teleport (removed on finish or cancel).
+warmup-levitation:
+  enabled: true
+  amplifier: 0
+
+# Safe landing radius around (not on top of) the destination Lodestone.
+teleport-radius:
+  min: 3
+  max: 5
+  vertical-search: 3
+
+# Cancel pending teleport if the player moves horizontally or takes damage.
+cancel-on-move: true
+cancel-on-damage: true
+move-cancel-distance: 0.35
+
+# Block discovering, opening the GUI, and teleporting during Combat Tag.
+block-in-combat: true
+
+# Protect registered Waystone Lodestone blocks from breaking, pistons, and explosions.
+protect-blocks: true
+
+# Lightweight ambient sound played around loaded Waystone Lodestones.
+ambient:
+  enabled: true
+  sound: "minecraft:block.beacon.ambient"
+  volume: 0.35
+  pitch: 1.0
+  radius: 10.0
+  interval-ticks: 80
+
+# Lightweight ambient particles spawned around loaded Waystone Lodestones.
+ambient-particles:
+  enabled: true
+  particle: "END_ROD"
+  count: 6
+  offset-x: 0.45
+  offset-y: 0.65
+  offset-z: 0.45
+  extra: 0.01
+  y-offset: 1.15
+  radius: 16.0
+  interval-ticks: 20
+
+# Interaction and teleport sound effects (played directly to the Player).
+sounds:
+  discover:
+    sound: "minecraft:block.beacon.power_select"
+    volume: 0.9
+    pitch: 1.0
+  open:
+    sound: "minecraft:item.bottle.fill_dragonbreath"
+    volume: 0.8
+    pitch: 1.0
+  start:
+    sound: "minecraft:block.beacon.activate"
+    volume: 0.9
+    pitch: 1.0
+  tick:
+    sound: "minecraft:block.note_block.hat"
+    volume: 0.5
+    pitch: 1.2
+  teleport:
+    sound: "minecraft:block.beacon.deactivate"
+    volume: 0.9
+    pitch: 1.0
+  cancel:
+    sound: "minecraft:block.vault.break"
+    volume: 0.9
+    pitch: 1.0
+  error:
+    sound: "minecraft:entity.villager.no"
+    volume: 1.0
+    pitch: 1.0
+
+# GUI title placeholders: <page>, <total_pages>
+gui-titles:
+  main: "<gold><bold>Waystones</bold></gold> <dark_gray>(<page>/<total_pages>)</dark_gray>"
+
+# GUI item definitions (all Waystone icons use ENDER_EYE).
+# Entry placeholders: <name>, <id>, <type>, <world>, <x>, <y>, <z>, <distance>
+gui-items:
+  entry:
+    name: "<aqua><bold><name></bold></aqua>"
+    lore:
+      - "<gray>Type: <yellow><type></yellow></gray>"
+      - "<gray>World: <white><world></white></gray>"
+      - "<gray>Coords: <white><x>, <y>, <z></white></gray>"
+      - "<gray>Distance: <white><distance></white></gray>"
+      - "<green>Click to travel.</green>"
+  entry-current:
+    name: "<gold><bold><name></bold></gold>"
+    lore:
+      - "<gray>Type: <yellow><type></yellow></gray>"
+      - "<gray>World: <white><world></white></gray>"
+      - "<gray>Coords: <white><x>, <y>, <z></white></gray>"
+      - "<yellow>You are currently here.</yellow>"
+  empty:
+    name: "<red>No Waystones Available</red>"
+    lore:
+      - "<gray>Discover a public Waystone by</gray>"
+      - "<gray>right-clicking its Lodestone.</gray>"
+  prev-page:
+    name: "<yellow>Previous Page</yellow>"
+    lore:
+      - "<gray>Go to page <white><prev></white>.</gray>"
+  page-info:
+    name: "<gold>Page <page>/<total_pages></gold>"
+    lore:
+      - "<gray>Total Waystones: <white><total></white></gray>"
+  next-page:
+    name: "<yellow>Next Page</yellow>"
+    lore:
+      - "<gray>Go to page <white><next></white>.</gray>"

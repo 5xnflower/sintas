@@ -1,0 +1,14 @@
+enable: true
+slot: 21
+title: ''
+hidden: false
+sub-section: false
+display-item: false
+fill-item:
+  material: AIR
+nav-bar:
+  mode: INHERIT
+item:
+  material: IRON_PICKAXE
+  displayname: '&7&lMining'
+  name: '&7&lMining'

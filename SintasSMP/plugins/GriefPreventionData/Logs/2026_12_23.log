@@ -1,0 +1,1 @@
+21:17 Sxnflower : summon end_crystal ~ ~ ~ {Tags:["beam"]}execute as @e[type=end_crystal,tag=beam] store result entity @s BeamTarget.X run data get entity @s Pos[0]execute as @e[type=end_crystal,tag=beam] run data modify entity @s BeamTarget.Y set value 256execute as @e[typ

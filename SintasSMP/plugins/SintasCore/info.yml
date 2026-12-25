@@ -1,0 +1,69 @@
+# SintasCore Info Menus Configuration (/rules and /discord)
+# All messages are formatted via config.yml.
+# Reload safely with /sc reload.
+
+sounds:
+  open:
+    sound: "minecraft:ui.button.click"
+    volume: 0.8
+    pitch: 1.1
+  click:
+    sound: "minecraft:entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.2
+  error:
+    sound: "minecraft:entity.villager.no"
+    volume: 1.0
+    pitch: 1.0
+
+rules:
+  enabled: true
+  disabled-message: "<red>Rules menu is currently disabled.</red>"
+  gui-title: "<gold><bold>Server Rules</bold></gold>"
+  gui-size: 27
+  items:
+    chat-rules:
+      slot: 11
+      material: WRITABLE_BOOK
+      name: "<aqua><bold>Chat Rules</bold></aqua>"
+      lore:
+        - "<gray>1. No spamming or flooding chat.</gray>"
+        - "<gray>2. No harassment, bullying, or toxicity.</gray>"
+        - "<gray>3. No advertising other servers.</gray>"
+        - "<gray>4. No hate speech or discrimination.</gray>"
+        - "<gray>5. No doxing or sharing private info.</gray>"
+        - "<gray>6. No impersonating staff or players.</gray>"
+        - "<gray>7. No mute or ban evasion.</gray>"
+        - "<gray>8. Be honest when talking with staff.</gray>"
+        - "<gray>9. Report bugs or cheaters via /discord.</gray>"
+    server-rules:
+      slot: 15
+      material: BOOK
+      name: "<gold><bold>Server Rules</bold></gold>"
+      lore:
+        - "<gray>1. No hacked clients, x-ray, or unfair mods.</gray>"
+        - "<gray>2. No freecam, auto-place, macros, or scripts.</gray>"
+        - "<gray>3. No bug abusing, duping, or economy exploits.</gray>"
+        - "<gray>4. No real-money or cross-server trading.</gray>"
+        - "<gray>5. No seed cracking or external gambling.</gray>"
+        - "<gray>6. Maximum 3 AFK accounts per player.</gray>"
+        - "<gray>7. No combat logging or bounty/waystone abuse.</gray>"
+        - "<gray>8. No ban evasion using alt accounts.</gray>"
+        - "<gray>9. You are responsible for your account and items.</gray>"
+
+discord:
+  enabled: true
+  disabled-message: "<red>Discord menu is currently disabled.</red>"
+  gui-title: "<aqua><bold>Discord Server</bold></aqua>"
+  gui-size: 27
+  url: "https://discord.gg/sintas"
+  chat-message: "<aqua>Join our Discord community: <underlined><white><url></white></underlined></aqua>"
+  hover-text: "<green>Click to open Discord link.</green>"
+  item:
+    slot: 13
+    material: LIGHT_BLUE_CANDLE
+    name: "<aqua><bold>Discord Server</bold></aqua>"
+    lore:
+      - "<gray>Stay updated with server announcements,</gray>"
+      - "<gray>events, player reports, and community support.</gray>"
+      - "<green>Click to get the invite link in chat.</green>"

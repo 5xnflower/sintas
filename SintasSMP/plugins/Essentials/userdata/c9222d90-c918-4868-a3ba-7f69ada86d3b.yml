@@ -1,0 +1,42 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1797741171273
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1798191839063
+  login: 1798186800573
+  kits:
+    tools: 0
+money: '500'
+last-account-name: Sxnflower
+logoutlocation:
+  world: 99c2eb37-8b0a-40af-8131-344cff0fa065
+  world-name: world
+  x: -738.2571273502346
+  y: 85.0
+  z: 615.6844481867769
+  yaw: 170.69952392578125
+  pitch: 0.07829280197620392
+lastlocation:
+  world: 99c2eb37-8b0a-40af-8131-344cff0fa065
+  world-name: world
+  x: -724.108851048933
+  y: 85.0
+  z: 616.7366180410878
+  yaw: 48.01109313964844
+  pitch: 26.723594665527344
+nickname: Sxnflower

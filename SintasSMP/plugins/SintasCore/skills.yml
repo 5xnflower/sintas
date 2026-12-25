@@ -1,0 +1,359 @@
+# SintasCore Skills Configuration (/skill)
+# Automatically opens Skills (Playtime) when Bounty = 0, or Bounty Progress when Bounty > 0.
+# Reload safely with /sc reload.
+
+enabled: true
+
+gui-sounds:
+  open:
+    sound: "minecraft:ui.button.click"
+    volume: 0.8
+    pitch: 1.1
+  error:
+    sound: "minecraft:entity.villager.no"
+    volume: 1.0
+    pitch: 1.0
+
+gui:
+  playtime:
+    title: "<gold><bold>Skills</bold></gold>"
+    size: 27
+    info-item:
+      enabled: true
+      slot: 4
+      material: CLOCK
+      name: "<gold><bold>Playtime Progress</bold></gold>"
+      lore:
+        - "<gray>Playtime: <white><playtime></white></gray>"
+        - "<gray>Unlocked: <green><unlocked>/<total></green></gray>"
+        - "<gray>PvP Status: <pvp_status></gray>"
+        - "<gray>Trigger: <yellow>Shift + Left Click</yellow></gray>"
+    # Placeholders: <description>, <effects>, <duration>, <cooldown>, <status>
+    weapon-lore:
+      - "<gray><description></gray>"
+      - "<gray>Effects: <aqua><effects></aqua></gray>"
+      - "<gray>Duration: <white><duration>s</white></gray>"
+      - "<gray>Cooldown: <white><cooldown></white></gray>"
+      - "<gray>Trigger: <yellow>Shift + Left Click</yellow></gray>"
+      - "<status>"
+  bounty:
+    title: "<red><bold>Bounty Progress</bold></red>"
+    size: 54
+    # Use AIR for a clean empty background, or e.g. BLACK_STAINED_GLASS_PANE for a dark frame.
+    background-material: AIR
+    info-item:
+      enabled: true
+      slot: 4
+      material: TOTEM_OF_UNDYING
+      name: "<red><bold>Bounty Overview</bold></red>"
+      lore:
+        - "<gray>Your Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Active Milestone: <yellow><tier></yellow></gray>"
+        - "<gray>Strength: <green>+<strength_pct>%</green> <dark_gray>(+<atk> DMG)</dark_gray></gray>"
+        - "<gray>Resistance: <aqua>+<resistance_pct>%</aqua> <dark_gray>(-<def>% DMG)</dark_gray></gray>"
+        - "<gray>High Bounty Lock: <yellow><threshold>+</yellow></gray>"
+        - "<lock_status>"
+    # 15 orthogonally connected zig-zag snake slots (left col 1 to right col 7 across rows 2-4).
+    milestone-slots:
+      - 19
+      - 28
+      - 37
+      - 38
+      - 39
+      - 30
+      - 21
+      - 22
+      - 23
+      - 32
+      - 41
+      - 42
+      - 43
+      - 34
+      - 25
+    milestone-item:
+      material-unlocked: LIME_STAINED_GLASS_PANE
+      material-locked: GRAY_STAINED_GLASS_PANE
+      glint-active: true
+      name-unlocked: "<green><bold>Bounty <bounty></bold></green>"
+      name-locked: "<gray><bold>Bounty <bounty></bold></gray>"
+      # Blank stat/passive/note lines are skipped automatically.
+      lore:
+        - "<status>"
+        - "<stat_line>"
+        - "<passive_line>"
+        - "<note_line>"
+  status-labels:
+    weapon-ready: "<green>Unlocked and ready.</green>"
+    weapon-cooldown: "<yellow>Cooldown left: <white><remaining></white></yellow>"
+    weapon-locked-playtime: "<red>Locked (Unlocks at <required>, yours: <playtime>)</red>"
+    weapon-requires-pvp-off: "<red>Requires 0 Bounty and PvP OFF.</red>"
+    milestone-unlocked: "<green>Status: Unlocked</green>"
+    milestone-locked: "<red>Status: Locked</red>"
+    lock-active: "<dark_red>Status: High Bounty lock active.</dark_red>"
+    lock-inactive: "<red>Status: PvP locked ON.</red>"
+    stat-line-format: "<gray>Stat: <green><stat></green></gray>"
+    passive-line-format: "<gray>Passive: <aqua><passive></aqua></gray>"
+    note-line-format: "<yellow><note></yellow>"
+
+playtime-skills:
+  enabled: true
+  require-shift-left-click: true
+  weapons:
+    shovel:
+      enabled: true
+      name: "<yellow><bold>Shovel</bold></yellow>"
+      slot: 10
+      icon: IRON_SHOVEL
+      unlock-hours: 2
+      duration-seconds: 15
+      cooldown-seconds: 90
+      haste-level: 2
+      speed-level: 1
+      description: "Dig faster and move smoothly."
+      effects-summary: "Haste II + Speed I"
+      sounds:
+        primary:
+          sound: "minecraft:block.gravel.break"
+          volume: 0.8
+          pitch: 1.0
+        secondary:
+          sound: "minecraft:item.shovel.flatten"
+          volume: 0.9
+          pitch: 1.1
+    pickaxe:
+      enabled: true
+      name: "<aqua><bold>Pickaxe</bold></aqua>"
+      slot: 11
+      icon: IRON_PICKAXE
+      unlock-hours: 4
+      duration-seconds: 15
+      cooldown-seconds: 120
+      haste-level: 2
+      jump-level: 1
+      description: "Mine faster with lighter hops."
+      effects-summary: "Haste II + Jump Boost I"
+      sounds:
+        primary:
+          sound: "minecraft:block.stone.break"
+          volume: 0.8
+          pitch: 1.0
+        secondary:
+          sound: "minecraft:block.amethyst_block.chime"
+          volume: 0.9
+          pitch: 1.2
+    hoe:
+      enabled: true
+      name: "<green><bold>Hoe</bold></green>"
+      slot: 12
+      icon: IRON_HOE
+      unlock-hours: 6
+      duration-seconds: 10
+      cooldown-seconds: 120
+      regen-level: 2
+      absorption-level: 2
+      description: "Quick recovery and extra hearts."
+      effects-summary: "Regeneration II + Absorption II"
+      sounds:
+        primary:
+          sound: "minecraft:item.hoe.till"
+          volume: 0.8
+          pitch: 1.0
+        secondary:
+          sound: "minecraft:entity.player.levelup"
+          volume: 0.8
+          pitch: 1.2
+    shield:
+      enabled: true
+      name: "<gray><bold>Shield</bold></gray>"
+      slot: 14
+      icon: SHIELD
+      unlock-hours: 8
+      duration-seconds: 8
+      cooldown-seconds: 120
+      resistance-level: 2
+      slowness-level: 2
+      description: "Heavy guard stance."
+      effects-summary: "Resistance II + Slowness II"
+      sounds:
+        primary:
+          sound: "minecraft:item.shield.block"
+          volume: 0.9
+          pitch: 0.9
+        secondary:
+          sound: "minecraft:block.anvil.land"
+          volume: 0.6
+          pitch: 0.8
+    axe:
+      enabled: true
+      name: "<gold><bold>Axe</bold></gold>"
+      slot: 15
+      icon: IRON_AXE
+      unlock-hours: 10
+      duration-seconds: 10
+      cooldown-seconds: 120
+      strength-level: 2
+      slowness-level: 1
+      description: "Heavy power burst."
+      effects-summary: "Strength II + Slowness I"
+      sounds:
+        primary:
+          sound: "minecraft:item.axe.strip"
+          volume: 0.9
+          pitch: 0.9
+        secondary:
+          sound: "minecraft:entity.player.attack.strong"
+          volume: 0.9
+          pitch: 0.9
+    sword:
+      enabled: true
+      name: "<light_purple><bold>Sword</bold></light_purple>"
+      slot: 16
+      icon: IRON_SWORD
+      unlock-hours: 12
+      duration-seconds: 10
+      cooldown-seconds: 60
+      speed-level: 2
+      dash-strength: 1.25
+      dash-y-boost: 0.25
+      description: "Swift forward dash and speed."
+      effects-summary: "Speed II + Dash"
+      sounds:
+        primary:
+          sound: "minecraft:entity.player.attack.sweep"
+          volume: 0.9
+          pitch: 1.1
+        secondary:
+          sound: "minecraft:entity.breeze.wind_burst"
+          volume: 0.8
+          pitch: 1.0
+
+bounty-skills:
+  enabled: true
+  # 100% Strength = +6.0 melee damage (Strength II); 100% Resistance = 40% reduction (Resistance II).
+  max-melee-damage: 6.0
+  max-defense-percent: 40.0
+  passives:
+    marked:
+      bounty: 100
+      duration-seconds: 3
+      cooldown-seconds: 10
+    heat-shield:
+      bounty: 200
+      duration-seconds: 5
+      cooldown-seconds: 30
+    venom-edge:
+      bounty: 300
+      hits-required: 5
+      duration-seconds: 3
+      amplifier: 0
+      cooldown-seconds: 15
+    last-stand:
+      bounty: 400
+      hp-threshold-percent: 30.0
+      duration-seconds: 4
+      amplifier: 0
+      cooldown-seconds: 45
+    web-trap:
+      bounty: 500
+      target-hp-threshold-percent: 25.0
+      duration-seconds: 4
+      cooldown-seconds: 30
+    cleanse:
+      bounty: 600
+      fire-res-duration-seconds: 6
+      cooldown-seconds: 45
+    apex:
+      bounty: 700
+      cooldown-reduction-percent: 25.0
+  # Zig-zag milestones per 50 Bounty (50 to 750).
+  milestones:
+    50:
+      strength-percent: 10.0
+      stat-text: "Strength +10%"
+    100:
+      passive-text: "Marked: Glowing 3s on hit"
+    150:
+      strength-percent: 25.0
+      stat-text: "Strength +25%"
+    200:
+      resistance-percent: 15.0
+      stat-text: "Resistance +15%"
+      passive-text: "Heat Shield: Fire Res 5s on fire or lava"
+    250:
+      strength-percent: 40.0
+      stat-text: "Strength +40%"
+      note-text: "Warning: High Bounty lock above 250"
+    300:
+      passive-text: "Venom Edge: Poison I 3s every 5th hit"
+    350:
+      strength-percent: 50.0
+      stat-text: "Strength +50%"
+    400:
+      resistance-percent: 35.0
+      stat-text: "Resistance +35%"
+      passive-text: "Last Stand: Absorption I 4s below 30% HP"
+    450:
+      strength-percent: 65.0
+      stat-text: "Strength +65%"
+    500:
+      passive-text: "Web Trap: Weaving 4s when target below 25% HP"
+    550:
+      strength-percent: 75.0
+      stat-text: "Strength +75%"
+    600:
+      resistance-percent: 60.0
+      stat-text: "Resistance +60%"
+      passive-text: "Cleanse: Clear Poison + Fire Res 6s"
+    650:
+      strength-percent: 90.0
+      stat-text: "Strength +90%"
+    700:
+      strength-percent: 100.0
+      stat-text: "Strength +100% (Strength II)"
+      passive-text: "Apex: -25% passive cooldowns"
+    750:
+      resistance-percent: 100.0
+      stat-text: "Resistance +100% (Resistance II)"
+      note-text: "Final milestone"
+
+cutscenes:
+  first-bounty:
+    enabled: true
+    title: "<red><bold>WANTED</bold></red>"
+    subtitle: "<gold>You now have a Bounty. PvP is locked ON.</gold>"
+    actionbar: "<red>Bounty progress active. Weapon skills disabled.</red>"
+    fade-in-ticks: 10
+    stay-ticks: 50
+    fade-out-ticks: 15
+    particle: "FLAME"
+    particle-count: 30
+    particle-pulses: 3
+    sound: "minecraft:entity.ender_dragon.growl"
+    volume: 0.7
+    pitch: 1.1
+    secondary-sound: ""
+    secondary-volume: 0.0
+    secondary-pitch: 1.0
+  bounty-lock:
+    enabled: true
+    threshold: 250
+    title: "<dark_red><bold>BOUNTY LOCKED</bold></dark_red>"
+    subtitle: "<red>Bounty exceeded <threshold>. No turning back.</red>"
+    actionbar: "<dark_red>High Bounty lock active above <threshold>.</dark_red>"
+    fade-in-ticks: 10
+    stay-ticks: 60
+    fade-out-ticks: 20
+    particle: "SOUL_FIRE_FLAME"
+    particle-count: 40
+    particle-pulses: 3
+    sound: "minecraft:entity.wither.ambient"
+    volume: 0.9
+    pitch: 0.9
+    secondary-sound: "minecraft:block.anvil.land"
+    secondary-volume: 0.7
+    secondary-pitch: 0.8
+    restrictions:
+      block-bounty-redeem: true
+      block-waystones: false
+      block-kits: false
+      block-extra-enderchest: false

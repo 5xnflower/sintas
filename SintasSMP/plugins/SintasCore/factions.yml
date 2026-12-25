@@ -1,0 +1,457 @@
+# ==============================================================
+#  SintasCore - Faction System Configuration
+#  Changes take effect after /sc reload (except database schema).
+#  Supports MiniMessage (<gold>, <#RRGGBB>, <gradient>, <font:...>),
+#  Unicode, and legacy color codes (& / &#RRGGBB).
+# ==============================================================
+
+enabled: true
+
+create:
+  # Minimum Bounty required to create a faction at the NPC Faction Master.
+  min-bounty: 300
+  # Physical Gold Ingot cost to create a faction.
+  cost-gold: 250
+  # Starting member capacity when a faction is created.
+  initial-max-members: 10
+  min-name-length: 3
+  max-name-length: 16
+  name-prompt-seconds: 30
+  invite-expire-seconds: 60
+
+upgrade:
+  enabled: true
+  # Maximum member capacity reachable via NPC upgrades.
+  max-members-cap: 25
+  # How many member slots are added per upgrade.
+  slots-per-upgrade: 5
+  # Physical Gold Ingot cost per upgrade.
+  cost-gold: 50
+
+ally:
+  enabled: true
+  # Maximum allies each faction can have.
+  max-allies: 3
+  request-expire-seconds: 60
+  # Block PvP damage, harmful splash potions, and harmful clouds between same-faction or allied players.
+  prevent-friendly-fire: true
+
+roles:
+  max-custom-roles: 5
+  min-name-length: 2
+  max-name-length: 16
+  prompt-seconds: 30
+
+nametag:
+  enabled: true
+  show-prefix: true
+  # Placeholder: <faction>
+  prefix-format: "[<faction>] "
+
+default-color: "gold"
+
+# Available colors for faction nametags & scoreboard display.
+# named: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE,
+#        GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE
+colors:
+  red:
+    name: "Red"
+    hex: "#ef4444"
+    named: "RED"
+    icon: "RED_WOOL"
+  orange:
+    name: "Orange"
+    hex: "#f97316"
+    named: "GOLD"
+    icon: "ORANGE_WOOL"
+  gold:
+    name: "Gold"
+    hex: "#f59e0b"
+    named: "GOLD"
+    icon: "GOLD_BLOCK"
+  yellow:
+    name: "Yellow"
+    hex: "#eab308"
+    named: "YELLOW"
+    icon: "YELLOW_WOOL"
+  lime:
+    name: "Lime"
+    hex: "#84cc16"
+    named: "GREEN"
+    icon: "LIME_WOOL"
+  green:
+    name: "Green"
+    hex: "#22c55e"
+    named: "DARK_GREEN"
+    icon: "GREEN_WOOL"
+  aqua:
+    name: "Aqua"
+    hex: "#22d3ee"
+    named: "AQUA"
+    icon: "LIGHT_BLUE_WOOL"
+  cyan:
+    name: "Cyan"
+    hex: "#06b6d4"
+    named: "DARK_AQUA"
+    icon: "CYAN_WOOL"
+  blue:
+    name: "Blue"
+    hex: "#3b82f6"
+    named: "BLUE"
+    icon: "BLUE_WOOL"
+  purple:
+    name: "Purple"
+    hex: "#a855f7"
+    named: "DARK_PURPLE"
+    icon: "PURPLE_WOOL"
+  magenta:
+    name: "Magenta"
+    hex: "#d946ef"
+    named: "LIGHT_PURPLE"
+    icon: "MAGENTA_WOOL"
+  pink:
+    name: "Pink"
+    hex: "#ec4899"
+    named: "LIGHT_PURPLE"
+    icon: "PINK_WOOL"
+  white:
+    name: "White"
+    hex: "#f8fafc"
+    named: "WHITE"
+    icon: "WHITE_WOOL"
+  gray:
+    name: "Gray"
+    hex: "#94a3b8"
+    named: "GRAY"
+    icon: "LIGHT_GRAY_WOOL"
+
+sounds:
+  npc-open:
+    sound: "minecraft:item.armor.equip_gold"
+    volume: 1.0
+    pitch: 1.0
+  open:
+    sound: "minecraft:ui.button.click"
+    volume: 0.7
+    pitch: 1.1
+  click:
+    sound: "minecraft:ui.button.click"
+    volume: 0.8
+    pitch: 1.0
+  created:
+    sound: "minecraft:ui.toast.challenge_complete"
+    volume: 0.8
+    pitch: 1.1
+  upgrade:
+    sound: "minecraft:entity.player.levelup"
+    volume: 0.9
+    pitch: 1.2
+  ally:
+    sound: "minecraft:entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.3
+  role:
+    sound: "minecraft:ui.button.click"
+    volume: 0.8
+    pitch: 1.2
+  color:
+    sound: "minecraft:entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.4
+  invite:
+    sound: "minecraft:entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.2
+  join:
+    sound: "minecraft:entity.player.levelup"
+    volume: 0.8
+    pitch: 1.2
+  kick:
+    sound: "minecraft:entity.villager.no"
+    volume: 0.9
+    pitch: 0.9
+  leave:
+    sound: "minecraft:block.wooden_door.close"
+    volume: 0.8
+    pitch: 1.0
+  disband:
+    sound: "minecraft:entity.item.break"
+    volume: 0.8
+    pitch: 0.9
+  error:
+    sound: "minecraft:entity.villager.no"
+    volume: 1.0
+    pitch: 1.0
+
+gui-titles:
+  npc: "<gold><bold>Faction Master</bold></gold>"
+  main: "<gold><bold>Faction: <faction></bold></gold>"
+  invite: "<gold><bold>Invite Member</bold></gold>"
+  ally: "<gold><bold>Faction Allies</bold></gold>"
+  ally-send: "<gold><bold>Request Ally</bold></gold>"
+  roles: "<gold><bold>Custom Roles</bold></gold>"
+  role-edit: "<gold><bold>Role: <role></bold></gold>"
+  color: "<gold><bold>Faction Color</bold></gold>"
+  top: "<gold><bold>Top Factions</bold></gold>"
+
+gui-items:
+  npc:
+    # Placeholder: <faction>, <leader>, <members>, <max_members>, <total_bounty>, <allies>
+    existing-info:
+      name: "<faction_colored>"
+      lore:
+        - "<gray>Leader: <white><leader></white></gray>"
+        - "<gray>Members: <yellow><members>/<max_members></yellow></gray>"
+        - "<gray>Allies: <aqua><allies></aqua></gray>"
+        - "<gray>Total Bounty: <gold><total_bounty></gold></gray>"
+    open-menu:
+      name: "<green><bold>Open Faction Menu</bold></green>"
+      lore:
+        - "<gray>View members, allies, and settings.</gray>"
+        - "<green>Click to open /faction.</green>"
+    # Placeholder: <bounty>, <min_bounty>, <bounty_status>, <gold_amount>, <cost_gold>, <gold_status>, <max_members>
+    requirements:
+      name: "<gold><bold>Faction Requirements</bold></gold>"
+      lore:
+        - "<gray>Min Bounty: <bounty_status></gray>"
+        - "<gray>Cost: <gold_status> <gray>Gold</gray></gray>"
+        - "<gray>Starting Slots: <yellow><max_members></yellow></gray>"
+    create-eligible:
+      name: "<green><bold>Create Faction</bold></green>"
+      lore:
+        - "<gray>Start a new faction as Leader.</gray>"
+        - "<gray>Type the name in chat after clicking.</gray>"
+        - "<green>Click to create.</green>"
+    create-locked:
+      name: "<red><bold>Requirements Not Met</bold></red>"
+      lore:
+        - "<gray>Bounty: <bounty_status></gray>"
+        - "<gray>Gold: <gold_status></gray>"
+        - "<gray>Meet both requirements to create.</gray>"
+    # Placeholder: <members>, <max_members>, <next_max>, <cap>, <add_slots>, <cost_gold>, <inv_gold>
+    upgrade-slots:
+      name: "<aqua><bold>Upgrade Member Slots</bold></aqua>"
+      lore:
+        - "<gray>Current Cap: <yellow><max_members></yellow> -> <green><next_max></green></gray>"
+        - "<gray>Max Possible: <white><cap></white></gray>"
+        - "<gray>Cost: <gold><cost_gold> Gold</gold> <dark_gray>(You: <inv_gold>)</dark_gray></gray>"
+        - "<green>Click to upgrade (+<add_slots>).</green>"
+    upgrade-maxed:
+      name: "<gray><bold>Max Capacity Reached</bold></gray>"
+      lore:
+        - "<gray>Member cap is at maximum (<yellow><cap></yellow>).</gray>"
+    disband:
+      name: "<red><bold>Disband Faction</bold></red>"
+      lore:
+        - "<gray>Permanently delete <white><faction></white>.</gray>"
+        - "<red>Shift-Click to confirm.</red>"
+
+  main:
+    # Placeholder: <faction>, <faction_colored>, <leader>, <members>, <max_members>, <allies>, <total_bounty>, <role>, <color_name>
+    info:
+      name: "<faction_colored>"
+      lore:
+        - "<gray>Leader: <yellow><leader></yellow></gray>"
+        - "<gray>Members: <white><members>/<max_members></white></gray>"
+        - "<gray>Allies: <aqua><allies></aqua></gray>"
+        - "<gray>Color: <color_name></gray>"
+        - "<gray>Total Bounty: <gold><total_bounty></gold></gray>"
+        - "<gray>Your Role: <role></gray>"
+    # Placeholder: <player>, <role>, <role_tag>, <bounty>, <status>
+    member-head:
+      name: "<role_tag> <white><bold><player></bold></white>"
+      lore:
+        - "<gray>Role: <role></gray>"
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Status: <status></gray>"
+    member-head-manage:
+      name: "<role_tag> <white><bold><player></bold></white>"
+      lore:
+        - "<gray>Role: <role></gray>"
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Status: <status></gray>"
+        - ""
+        - "<yellow>Left-Click to cycle role.</yellow>"
+        - "<red>Right-Click to kick.</red>"
+    member-head-kickable:
+      name: "<role_tag> <white><bold><player></bold></white>"
+      lore:
+        - "<gray>Role: <role></gray>"
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Status: <status></gray>"
+        - ""
+        - "<red>Right-Click to kick.</red>"
+    invite:
+      name: "<green><bold>Invite</bold></green>"
+      lore:
+        - "<gray>Invite an online player.</gray>"
+    allies:
+      name: "<aqua><bold>Allies</bold></aqua>"
+      lore:
+        - "<gray>Manage allied factions and requests.</gray>"
+        - "<gray>Current: <aqua><allies>/<max_allies></aqua></gray>"
+    top:
+      name: "<gold><bold>Top Factions</bold></gold>"
+      lore:
+        - "<gray>View highest total bounty factions.</gray>"
+    color:
+      name: "<light_purple><bold>Faction Color</bold></light_purple>"
+      lore:
+        - "<gray>Current: <color_name></gray>"
+        - "<gray>Changes nametag & scoreboard color.</gray>"
+    roles:
+      name: "<yellow><bold>Custom Roles</bold></yellow>"
+      lore:
+        - "<gray>Create roles and toggle permissions.</gray>"
+        - "<gray>Roles: <yellow><role_count>/<max_roles></yellow></gray>"
+    leave:
+      name: "<red><bold>Leave Faction</bold></red>"
+      lore:
+        - "<gray>Leave this faction.</gray>"
+        - "<yellow>Click to leave.</yellow>"
+
+  invite:
+    header:
+      name: "<gold><bold>Invite Member</bold></gold>"
+      lore:
+        - "<gray>Click a player to send an invite.</gray>"
+    candidate-head:
+      name: "<white><bold><player></bold></white>"
+      lore:
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<green>Click to invite.</green>"
+    empty:
+      name: "<yellow><bold>No Players Available</bold></yellow>"
+      lore:
+        - "<gray>No online players without a faction.</gray>"
+    back:
+      name: "<yellow><bold>Back</bold></yellow>"
+      lore:
+        - "<gray>Return to faction menu.</gray>"
+
+  ally:
+    header:
+      name: "<aqua><bold>Faction Allies</bold></aqua>"
+      lore:
+        - "<gray>Allies: <aqua><allies>/<max_allies></aqua></gray>"
+        - "<gray>Pending Requests: <yellow><requests></yellow></gray>"
+    ally-item:
+      name: "<faction_colored>"
+      lore:
+        - "<gray>Leader: <white><leader></white></gray>"
+        - "<gray>Members: <yellow><members>/<max_members></yellow></gray>"
+        - "<gray>Total Bounty: <gold><total_bounty></gold></gray>"
+        - "<red>Right-Click to remove ally.</red>"
+    request-item:
+      name: "<yellow>[Request]</yellow> <faction_colored>"
+      lore:
+        - "<gray>Leader: <white><leader></white></gray>"
+        - "<gray>Total Bounty: <gold><total_bounty></gold></gray>"
+        - "<green>Left-Click to accept.</green>"
+        - "<red>Right-Click to decline.</red>"
+    send-button:
+      name: "<green><bold>Send Ally Request</bold></green>"
+      lore:
+        - "<gray>Request an alliance with another faction.</gray>"
+    empty:
+      name: "<gray><bold>No Allies or Requests</bold></gray>"
+      lore:
+        - "<gray>Send an ally request to team up.</gray>"
+    target-item:
+      name: "<faction_colored>"
+      lore:
+        - "<gray>Leader: <white><leader></white></gray>"
+        - "<gray>Members: <yellow><members>/<max_members></yellow></gray>"
+        - "<gray>Total Bounty: <gold><total_bounty></gold></gray>"
+        - "<green>Click to send ally request.</green>"
+    target-empty:
+      name: "<gray><bold>No Factions Available</bold></gray>"
+      lore:
+        - "<gray>No other eligible factions found.</gray>"
+    back:
+      name: "<yellow><bold>Back</bold></yellow>"
+      lore:
+        - "<gray>Return to previous menu.</gray>"
+
+  roles:
+    header:
+      name: "<yellow><bold>Custom Roles</bold></yellow>"
+      lore:
+        - "<gray>Roles: <yellow><role_count>/<max_roles></yellow></gray>"
+        - "<gray>Click a role to edit permissions.</gray>"
+    role-item:
+      name: "<gold><bold><role></bold></gold>"
+      lore:
+        - "<gray>Members: <white><assigned></white></gray>"
+        - "<gray>Permissions: <aqua><perm_count></aqua></gray>"
+        - "<green>Left-Click to edit permissions.</green>"
+        - "<red>Shift-Right-Click to delete.</red>"
+    create-button:
+      name: "<green><bold>Create Role</bold></green>"
+      lore:
+        - "<gray>Type the new role name in chat.</gray>"
+    empty:
+      name: "<gray><bold>No Custom Roles</bold></gray>"
+      lore:
+        - "<gray>Click Create Role to add one.</gray>"
+    edit-header:
+      name: "<gold><bold>Edit Role: <role></bold></gold>"
+      lore:
+        - "<gray>Click permissions below to toggle.</gray>"
+    perm-on:
+      name: "<green><bold><permission></bold></green>"
+      lore:
+        - "<gray>Status: <green>Enabled</green></gray>"
+        - "<yellow>Click to disable.</yellow>"
+    perm-off:
+      name: "<red><bold><permission></bold></red>"
+      lore:
+        - "<gray>Status: <red>Disabled</red></gray>"
+        - "<yellow>Click to enable.</yellow>"
+    delete-role:
+      name: "<red><bold>Delete Role</bold></red>"
+      lore:
+        - "<gray>Members using it revert to Member.</gray>"
+        - "<red>Shift-Click to delete.</red>"
+    back:
+      name: "<yellow><bold>Back</bold></yellow>"
+      lore:
+        - "<gray>Return to previous menu.</gray>"
+
+  color:
+    header:
+      name: "<light_purple><bold>Faction Color</bold></light_purple>"
+      lore:
+        - "<gray>Current: <color_name></gray>"
+        - "<gray>Click a color to apply it.</gray>"
+    option:
+      name: "<color_preview>"
+      lore:
+        - "<gray>Applies to nametags & scoreboard.</gray>"
+        - "<color_state>"
+    back:
+      name: "<yellow><bold>Back</bold></yellow>"
+      lore:
+        - "<gray>Return to faction menu.</gray>"
+
+  top:
+    header:
+      name: "<gold><bold>Top Bounty Factions</bold></gold>"
+      lore:
+        - "<gray>Total Factions: <yellow><total></yellow></gray>"
+        - "<gray>Ranked by combined member bounty.</gray>"
+    entry:
+      name: "<yellow>#<rank></yellow> <faction_colored>"
+      lore:
+        - "<gray>Leader: <white><leader></white></gray>"
+        - "<gray>Members: <yellow><members>/<max_members></yellow></gray>"
+        - "<gray>Allies: <aqua><allies></aqua></gray>"
+        - "<gray>Total Bounty: <gold><total_bounty></gold></gray>"
+    empty:
+      name: "<gray><bold>No Factions Yet</bold></gray>"
+      lore:
+        - "<gray>Create one at the Faction Master NPC.</gray>"
+    back:
+      name: "<yellow><bold>Back</bold></yellow>"
+      lore:
+        - "<gray>Return to faction menu.</gray>"

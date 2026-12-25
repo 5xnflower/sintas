@@ -1,0 +1,1126 @@
+# ==============================================================
+#  SintasCore - Configuration
+#  Reference: KONSEP.md
+#  Formatting: MiniMessage, hex (<#RRGGBB>), custom fonts, or legacy (&)
+# ==============================================================
+
+prefix: ""
+
+# --------------------------------------------------------------
+# 1. Mob yang dinonaktifkan total (anti-lag & anti gold farm)
+# --------------------------------------------------------------
+disabled-mobs:
+  enabled: true
+  # Nama EntityType (lihat https://jd.papermc.io/paper/org/bukkit/entity/EntityType.html)
+  types:
+    - VILLAGER
+    - ZOMBIE_VILLAGER
+    - WANDERING_TRADER
+  # SpawnReason yang tetap diizinkan. CUSTOM dipakai plugin lain (mis. NPC plugin).
+  # Kosongkan list ini jika ingin memblokir semua alasan spawn.
+  allowed-spawn-reasons:
+    - CUSTOM
+  # Hapus mob di atas yang sudah ada saat chunk dimuat (mis. villager desa bawaan worldgen).
+  remove-on-chunk-load: true
+  # Pengaman: buang drop Gold Ingot / Gold Nugget jika mob di atas tetap mati entah bagaimana.
+  strip-gold-drops: true
+
+# Zombified Piglin tetap spawn & berperilaku normal, tetapi seluruh drop emas diblokir.
+zombified-piglin-gold-drops:
+  enabled: true
+  blocked-materials:
+    - GOLD_NUGGET
+    - GOLD_INGOT
+    - GOLD_BLOCK
+    - RAW_GOLD
+    - GOLDEN_SWORD
+    - GOLDEN_AXE
+    - GOLDEN_PICKAXE
+    - GOLDEN_SHOVEL
+    - GOLDEN_HOE
+    - GOLDEN_HELMET
+    - GOLDEN_CHESTPLATE
+    - GOLDEN_LEGGINGS
+    - GOLDEN_BOOTS
+    - GOLDEN_HORSE_ARMOR
+
+# --------------------------------------------------------------
+# 2. Resep yang dihapus (crafting, smelting, blasting, dll.)
+#    Semua resep yang HASILNYA berupa material di bawah akan dihapus.
+# --------------------------------------------------------------
+blocked-recipe-results:
+  enabled: true
+  materials:
+    - GOLD_INGOT       # raw gold / gold ore smelting & blasting, nugget -> ingot, gold block -> ingot
+    - GOLD_BLOCK       # 9 gold ingot -> gold block (mencegah gold terkunci)
+    - RAW_GOLD_BLOCK   # 9 raw gold -> raw gold block
+    - TNT_MINECART     # bagian dari larangan TNT minecart
+
+# --------------------------------------------------------------
+# 3. Larangan mekanik ledakan PvP
+# --------------------------------------------------------------
+explosive-pvp:
+  end-crystal:
+    # Larang pemain menaruh End Crystal.
+    block-placement: true
+    # Environment world yang tetap boleh menaruh crystal (untuk respawn Ender Dragon).
+    allowed-environments:
+      - THE_END
+    # Batalkan semua damage End Crystal ke pemain (di semua world).
+    cancel-player-damage: true
+  bed:
+    # Larang klik kanan bed di dimensi yang membuat bed meledak (Nether / End).
+    block-explosion: true
+  respawn-anchor:
+    # Larang interaksi anchor di dimensi yang membuatnya meledak (Overworld / End).
+    block-explosion: true
+    # true = anchor tidak bisa ditaruh sama sekali (termasuk di Nether).
+    block-placement: false
+  tnt-minecart:
+    # Batalkan semua spawn TNT minecart (ditaruh pemain, dispenser, dsb.).
+    block-spawn: true
+    # Hapus TNT minecart yang sudah ada saat chunk dimuat.
+    remove-on-chunk-load: true
+    # Batalkan damage ledakan TNT minecart ke pemain (pengaman).
+    cancel-player-damage: true
+
+# --------------------------------------------------------------
+# 4. Totem of Undying tidak bisa di-farm
+# --------------------------------------------------------------
+totem-drop:
+  enabled: true
+  # Mob yang drop Totem-nya dihapus (Evoker dari raid maupun woodland mansion).
+  entities:
+    - EVOKER
+
+# --------------------------------------------------------------
+# 5. Batas enchant & larangan (Tahap 2)
+# --------------------------------------------------------------
+enchant-limits:
+  enabled: true
+  netherite-armor-max-protection: 3
+  diamond-armor-max-protection: 4
+  netherite-tools-max-sharpness: 5
+  block-sword-knockback: true
+  mace:
+    # Semua enchant pada Mace dihapus / diblokir (hanya boleh polos).
+    block-all-enchants: true
+    # Cooldown pemakaian Mace per pemain (detik). 180 = 3 menit.
+    cooldown-seconds: 180
+    # true = cooldown hanya terpicu saat memukul pemain lain.
+    cooldown-only-on-players: false
+
+# --------------------------------------------------------------
+# 6. Pembatasan item & potion (Tahap 2)
+# --------------------------------------------------------------
+restricted-items:
+  enchanted-golden-apple:
+    block-use: true
+  tipped-arrow:
+    block-use: true
+    block-craft: true
+    # Blokir juga Spectral Arrow karena memberi efek Glowing.
+    block-spectral-arrow: true
+  potions:
+    # false = semua potion diperbolehkan. Ubah ke true jika ingin mengaktifkan filter potion lagi.
+    enabled: false
+    # WHITELIST   = hanya potion di always-allow-base & allowed-types yang boleh dipakai (default).
+    # DEBUFF_ONLY = hanya memblokir potion di blocked-types serta efek kategori HARMFUL.
+    mode: WHITELIST
+    always-allow-base:
+      - WATER
+      - AWKWARD
+      - MUNDANE
+      - THICK
+    # Speed I, Instant Health II, dan Turtle Master.
+    allowed-types:
+      - SWIFTNESS
+      - LONG_SWIFTNESS
+      - HEALING
+      - STRONG_HEALING
+      - TURTLE_MASTER
+      - LONG_TURTLE_MASTER
+      - STRONG_TURTLE_MASTER
+    # Dipakai saat mode: DEBUFF_ONLY
+    blocked-types:
+      - STRONG_SWIFTNESS
+      - STRENGTH
+      - LONG_STRENGTH
+      - STRONG_STRENGTH
+      - REGENERATION
+      - LONG_REGENERATION
+      - STRONG_REGENERATION
+      - INVISIBILITY
+      - LONG_INVISIBILITY
+      - SLOW_FALLING
+      - LONG_SLOW_FALLING
+    block-custom-harmful: true
+
+# --------------------------------------------------------------
+# 7. Batas penyimpanan di inventory (Tahap 2)
+# --------------------------------------------------------------
+inventory-limits:
+  enabled: true
+  # Total maksimal per pemain (termasuk hotbar, armor, offhand, dan cursor).
+  max-items:
+    TOTEM_OF_UNDYING: 1
+    COBWEB: 128
+    GOLDEN_APPLE: 128
+    EXPERIENCE_BOTTLE: 128
+  ender-pearl:
+    enabled: true
+    max-stack-size: 8
+    cooldown-seconds: 15
+
+# --------------------------------------------------------------
+# 8. QoL: Fast Smelt & Fast Brew (Tahap 3)
+# --------------------------------------------------------------
+qol:
+  fast-smelt:
+    enabled: true
+    # Waktu lebur per item dalam detik (0.3 detik = 6 tick).
+    seconds: 0.3
+    # true = durasi bakar fuel disesuaikan agar 1 coal tetap melebur 8 item seperti vanilla.
+    # false = durasi bakar tetap vanilla (1 coal = 80 detik).
+    scale-fuel-consumption: true
+  fast-brew:
+    enabled: true
+    # Waktu brew per proses di Brewing Stand dalam detik (0.5 detik = 10 tick).
+    seconds: 0.5
+
+# --------------------------------------------------------------
+# 9. Custom Crafting (Tahap 3)
+# --------------------------------------------------------------
+custom-recipes:
+  enabled: true
+  # Otomatis tampilkan resep custom di recipe book pemain saat join.
+  discover-on-join: true
+  golden-apple:
+    enabled: true
+    amount: 1
+    # Hapus resep vanilla (8 Gold Ingot + 1 Apple) agar Gold Ingot tidak terpakai tidak sengaja.
+    replace-vanilla: true
+  cobweb:
+    enabled: true
+    amount: 1
+  breeze-rod:
+    enabled: true
+    # Hasil default BREEZE_ROD (bisa diubah ke WIND_CHARGE jika diinginkan).
+    result: BREEZE_ROD
+    amount: 1
+  ender-chest:
+    enabled: true
+    amount: 1
+    replace-vanilla: false
+  anvil:
+    enabled: true
+    # Shapeless: 3 Iron Ingot + 3 Iron Nugget.
+    amount: 1
+    replace-vanilla: false
+
+# --------------------------------------------------------------
+# 10. Ekonomi Gold & /wallet (Tahap 4)
+# --------------------------------------------------------------
+gold-storage:
+  enabled: true
+  # Blokir penyimpanan Gold Ingot di container, bundle, item frame, pot, shelf, dan entitas.
+  block-containers: true
+  block-bundles: true
+  block-entities: true
+  # Mob yang dilarang mengambil Gold Ingot dari tanah (Allay, Fox, Copper Golem).
+  blocked-pickup-entities:
+    - ALLAY
+    - FOX
+    - COPPER_GOLEM
+
+wallet:
+  enabled: true
+  # Cooldown setelah GUI /wallet ditutup untuk mencegah dupe (detik).
+  close-cooldown-seconds: 10
+  # Judul GUI (MiniMessage; placeholder: <balance>, <max>).
+  title: "<gold><bold>Wallet</bold></gold> <dark_gray>(<yellow><balance></yellow>/<gray><max></gray>)</dark_gray>"
+  # Item penanda untuk slot overflow yang sudah kosong (read-only).
+  locked-slot-name: "<red>Locked Slot (Read-Only)</red>"
+  locked-slot-lore:
+    - "<gray>Kapasitas Wallet saat ini <yellow><max></yellow> Gold Ingot.</gray>"
+    - "<gray>Ambil saldo hingga di bawah batas untuk setor lagi.</gray>"
+  # Kapasitas slot (kelipatan 9; 1 slot = 64 Gold Ingot).
+  slots:
+    free: 9        # 576 Gold Ingot
+    regular: 18    # 1.152 Gold Ingot
+    premium: 27    # 1.728 Gold Ingot
+  permissions:
+    regular: "sintascore.wallet.regular"
+    premium: "sintascore.wallet.premium"
+  # Integrasi Vault Economy (balance = saldo Gold Ingot di /wallet).
+  vault-economy:
+    enabled: true
+    # Penanganan saat deposit dari plugin lain (mis. /shop sell) melebihi kapasitas /wallet:
+    # INVENTORY = isi wallet sampai penuh, sisanya dikirim ke inventory pemain (batal jika inventory penuh).
+    # CANCEL    = batalkan transaksi seluruhnya jika kapasitas /wallet tidak cukup.
+    overflow-mode: INVENTORY
+    currency-singular: "Gold Ingot"
+    currency-plural: "Gold Ingots"
+    format-suffix: " Gold"
+  # Sound effect GUI /wallet (diputar langsung ke Player via MASTER).
+  sounds:
+    open:
+      sound: "minecraft:block.chest.open"
+      volume: 0.7
+      pitch: 1.1
+    transfer:
+      sound: "minecraft:entity.experience_orb.pickup"
+      volume: 0.5
+      pitch: 1.3
+    close:
+      sound: "minecraft:block.chest.close"
+      volume: 0.7
+      pitch: 1.1
+    error:
+      sound: "minecraft:entity.villager.no"
+      volume: 0.9
+      pitch: 1.0
+
+# --------------------------------------------------------------
+# 11. Lava & Water Ore Generator (Tahap 4)
+# --------------------------------------------------------------
+ore-generator:
+  enabled: true
+  apply-to-cobblestone: true
+  apply-to-stone: true
+  # Peluang muncul ore dalam persen (mis. 1.5 = 1.5%). Sisa hingga 100% tetap Cobblestone/Stone.
+  ores:
+    GOLD_ORE: 1.5
+    COAL_ORE: 3.0
+    COPPER_ORE: 2.5
+    IRON_ORE: 2.0
+    REDSTONE_ORE: 1.0
+    LAPIS_ORE: 1.0
+    DIAMOND_ORE: 0.3
+    EMERALD_ORE: 0.2
+
+# --------------------------------------------------------------
+# 12. Sistem Bounty, PvP & Klaim Reward (Tahap 5)
+# --------------------------------------------------------------
+bounty:
+  enabled: true
+  gui-title: "<gold><bold>Bounty</bold></gold>"
+  most-wanted-gui-title: "<gold><bold>Most Wanted</bold></gold> <dark_gray>(<page>/<total_pages>)</dark_gray>"
+  # Sound effect interaksi GUI Bounty, Most Wanted, Claim Reward, dan Redeem Bounty.
+  sounds:
+    open:
+      sound: "minecraft:ui.button.click"
+      volume: 0.7
+      pitch: 1.1
+    click:
+      sound: "minecraft:ui.button.click"
+      volume: 0.8
+      pitch: 1.0
+    claim:
+      sound: "minecraft:entity.experience_orb.pickup"
+      volume: 1.0
+      pitch: 1.2
+    redeem:
+      sound: "minecraft:entity.player.levelup"
+      volume: 1.0
+      pitch: 1.2
+    error:
+      sound: "minecraft:entity.villager.no"
+      volume: 1.0
+      pitch: 1.0
+  # Cooldown toggle /pvp (detik). 0 = tanpa cooldown.
+  pvp-toggle-cooldown-seconds: 5
+  # Buff pasif per kelipatan bounty (maksimal setara Strength II & Resistance II di 1.000 bounty).
+  buff:
+    bounty-step: 100
+    max-bounty: 1000
+    # Tambahan flat melee damage per step (0.6 x 10 = +6.0, setara Strength II).
+    melee-damage-per-step: 0.6
+    max-melee-damage: 6.0
+    # Tambahan damage reduction (%) per step (4.0 x 10 = 40%, setara Resistance II).
+    defense-percent-per-step: 4.0
+    max-defense-percent: 40.0
+  # Syarat kill yang dihitung untuk transfer bounty & reward.
+  kill-conditions:
+    # Cooldown per target yang sama (detik). 7200 = 2 jam.
+    target-cooldown-seconds: 7200
+    # Blokir kill jika IP pembunuh & korban sama (anti-alt).
+    check-same-ip: true
+    # Minimal playtime korban (menit). 0 = nonaktif saat testing; isi 120 untuk 2 jam sesuai KONSEP.
+    min-victim-playtime-minutes: 0
+  # Transfer bounty & besaran reward Gold Ingot.
+  transfer:
+    zero-bounty-gain: 50
+    positive-gain-percent: 25.0
+    positive-min-gain: 50
+    positive-loss-percent: 30.0
+  reward:
+    zero-bounty-gold: 10
+    positive-base-gold: 20
+    positive-bonus-per-step: 15
+    positive-bounty-step: 50
+    # Batas maksimal reward Gold Ingot untuk kill bounty 1+ (192 = 3 stack; 0 = tanpa cap).
+    positive-max-gold: 192
+    # Maksimal antrean kepala reward (27 sesuai KONSEP; 0 = tanpa batas).
+    max-queue: 27
+    # Claim Reward hanya dibuka lewat NPC (/sc openclaim <player>).
+    gui-title: "<gold><bold>Claim Reward</bold></gold> <dark_gray>(<page>/<total_pages>)</dark_gray>"
+    open-sound: "minecraft:item.armor.equip_gold"
+    open-sound-volume: 1.0
+    open-sound-pitch: 1.0
+  # Respawn Protection & Auto PvP OFF saat respawn.
+  respawn:
+    protection-seconds: 60
+    auto-pvp-off-on-zero-bounty: true
+  # Efek kill visual & audio (gaya Unstable SMP).
+  kill-effects:
+    enabled: true
+    lightning: true
+    sound: "minecraft:entity.wither.spawn"
+    sound-volume: 1.0
+    sound-pitch: 1.0
+    sound-radius: 32.0
+    title: "<red><bold>YOU KILLED <victim></bold></red>"
+    subtitle: "<gold>+<gain> Bounty</gold> <dark_gray>|</dark_gray> <yellow>+<gold_amount> Gold Ingot</yellow>"
+    title-fade-in-ticks: 10
+    title-stay-ticks: 50
+    title-fade-out-ticks: 15
+  redeem:
+    # Maksimal bounty yang boleh ditebus (di atas ini dikunci).
+    max-bounty: 250
+    # Biaya Gold Ingot per 1 bounty (250 * 2 = 500 Gold Ingot).
+    cost-per-bounty: 2
+    # Jumlah tombol tebus sebagian (muncul jika bounty > partial-amount).
+    partial-amount: 50
+    # Redeem Bounty hanya dibuka lewat NPC (/sc openredeem <player>).
+    gui-title: "<gold><bold>Redeem Bounty</bold></gold>"
+    open-sound: "minecraft:item.armor.equip_gold"
+    open-sound-volume: 1.0
+    open-sound-pitch: 1.0
+
+# --------------------------------------------------------------
+# 13. Skill Pemain Bounty 0 (Tahap 6)
+# --------------------------------------------------------------
+skills:
+  enabled: true
+  # Durasi fallback Combat Tag jika plugin CombatTag tidak aktif (detik).
+  combat-tag-fallback-seconds: 15
+  # Waktu siap setelah klik kanan Pickaxe/Axe sebelum menghancurkan blok (detik).
+  ready-window-seconds: 5
+  haste:
+    enabled: true
+    level: 2
+    duration-seconds: 15
+    cooldown-seconds: 120
+    raise-sound: "entity.experience_orb.pickup"
+    raise-volume: 0.8
+    raise-pitch: 1.2
+    activate-sound: "entity.player.levelup"
+    activate-volume: 0.7
+    activate-pitch: 1.3
+  speed:
+    enabled: true
+    level: 2
+    duration-seconds: 15
+    cooldown-seconds: 60
+    sound: "entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.4
+
+# --------------------------------------------------------------
+# 14. Simple Scoreboard (Sidebar)
+# --------------------------------------------------------------
+scoreboard:
+  enabled: true
+  # Interval update berkala dalam tick (40 tick = 2 detik; 60 tick = 3 detik).
+  update-interval-ticks: 40
+  title: "<#fbbf24><bold><player></bold></#fbbf24>"
+  # Label status PvP
+  pvp-locked: "<red><bold>LOCKED</bold></red>"
+  pvp-on: "<green><bold>ON</bold></green>"
+  pvp-off: "<gray><bold>OFF</bold></gray>"
+  # Teks jika pemain belum bergabung ke Fraksi.
+  no-faction: "<gray>None</gray>"
+  # Mendukung MiniMessage, kode warna & / &#RRGGBB, font custom (<font:...>), dan Unicode.
+  # Placeholder: <bounty>, <wallet>, <pvp>, <faction>, <fraksi>, <online>, <max_players>, <player>, <rank>, <ping>, <ping_colored>, <tps>, <tps_colored>
+  lines:
+    - ""
+    - "<#f59e0b>▎</#f59e0b> <gray>Faction:</gray> <faction>"
+    - "<#f59e0b>▎</#f59e0b> <gray>Bounty:</gray> <white><bounty></white>"
+    - "<#f59e0b>▎</#f59e0b> <gray>Wallet:</gray> <#fde047><wallet> Gold</#fde047>"
+    - "<#f59e0b>▎</#f59e0b> <gray>PvP:</gray> <pvp>"
+    - ""
+
+# --------------------------------------------------------------
+# 15. Simple Tab List
+# --------------------------------------------------------------
+tab-list:
+  enabled: true
+  # Interval update berkala dalam tick (40 tick = 2 detik; 60 tick = 3 detik).
+  update-interval-ticks: 60
+  format-player-names: true
+  # Urutkan tab list berdasarkan prioritas: Premium (#1), Regular (#2), lalu pemain biasa / grup lain.
+  sort-by-rank: true
+  # Tag khusus STAFF di Tab List (hanya untuk pemain dengan permission/grup staff).
+  # Prefix Owner/Admin/rank lain tidak ditampilkan.
+  staff:
+    enabled: true
+    permission: "sintascore.staff.report"
+    group: "staff"
+    name: "Staff"
+    tag: "<aqua><bold>STAFF</bold></aqua> "
+    order: 300
+  # Tag/prefix membership aktif (berdasarkan permission atau grup LuckPerms/Vault).
+  membership:
+    premium:
+      permission: "sintascore.wallet.premium"
+      group: "premium"
+      name: "Premium"
+      tag: "<red><bold>PREM</bold></red> "
+      order: 200
+    regular:
+      permission: "sintascore.wallet.regular"
+      group: "regular"
+      name: "Regular"
+      tag: "<yellow><bold>REG</bold></yellow> "
+      order: 100
+  # Tag cadangan untuk pemain biasa (kosongkan "" agar tanpa tag).
+  default-prefix: ""
+  default-rank-name: "Free"
+  # Urutan prioritas grup lain setelah Staff, Premium & Regular.
+  group-weights:
+    default: 0
+  # Placeholder: <prefix>, <player>, <rank>, <bounty>, <pvp>, <wallet>, <ping>, <ping_colored>
+  name-format: "<prefix><white><player></white>"
+  header:
+    - ""
+    - "<gradient:#f59e0b:#fde047><bold>SINTAS SMP</bold></gradient>"
+    - "<gray>Most Wanted</gray>"
+    - ""
+  footer:
+    - ""
+    - "<gray>Online:</gray> <white><online></white><dark_gray>/<gray><max_players></gray></dark_gray>  <dark_gray>│</dark_gray>  <gray>Ping:</gray> <ping_colored>  <dark_gray>│</dark_gray>  <gray>TPS:</gray> <tps_colored>"
+    - ""
+
+# --------------------------------------------------------------
+# 16. Fitur /carry (Gendong Pemain)
+# --------------------------------------------------------------
+carry:
+  enabled: true
+  max-distance: 3.5
+  uncarry-on-combat-tag: true
+  max-teleport-distance: 16.0
+
+# --------------------------------------------------------------
+# 17. Fitur Shift Pickup (Ambil Barang Harus Jongkok)
+# --------------------------------------------------------------
+shift-pickup:
+  enabled: true
+  show-hint: false
+
+# --------------------------------------------------------------
+# 18. Sistem Fraksi (NPC & GUI)
+# --------------------------------------------------------------
+fraksi:
+  enabled: true
+  # Syarat minimal Bounty & biaya Gold Ingot fisik untuk membuat Fraksi di NPC.
+  min-bounty: 300
+  create-cost-gold: 500
+  max-members: 10
+  min-name-length: 3
+  max-name-length: 16
+  invite-expire-seconds: 60
+  name-prompt-seconds: 30
+  npc-open-sound: "minecraft:item.armor.equip_gold"
+  npc-open-volume: 1.0
+  npc-open-pitch: 1.0
+  # Sound effect interaksi GUI & aksi Fraksi (diputar langsung ke Player via MASTER).
+  sounds:
+    open:
+      sound: "minecraft:ui.button.click"
+      volume: 0.7
+      pitch: 1.1
+    click:
+      sound: "minecraft:ui.button.click"
+      volume: 0.8
+      pitch: 1.0
+    created:
+      sound: "minecraft:ui.toast.challenge_complete"
+      volume: 0.8
+      pitch: 1.1
+    invite:
+      sound: "minecraft:entity.experience_orb.pickup"
+      volume: 0.8
+      pitch: 1.2
+    join:
+      sound: "minecraft:entity.player.levelup"
+      volume: 0.8
+      pitch: 1.2
+    kick:
+      sound: "minecraft:entity.villager.no"
+      volume: 0.9
+      pitch: 0.9
+    leave:
+      sound: "minecraft:block.wooden_door.close"
+      volume: 0.8
+      pitch: 1.0
+    disband:
+      sound: "minecraft:entity.item.break"
+      volume: 0.8
+      pitch: 0.9
+    error:
+      sound: "minecraft:entity.villager.no"
+      volume: 1.0
+      pitch: 1.0
+  npc-gui-title: "<gold><bold>Faction NPC</bold></gold>"
+  gui-title: "<gold><bold>Faction: <faction></bold></gold>"
+  invite-gui-title: "<gold><bold>Invite Member</bold></gold>"
+
+# --------------------------------------------------------------
+# 19. Sistem /report (SQLite reports.db)
+# --------------------------------------------------------------
+report:
+  enabled: true
+  cooldown-seconds: 60
+  min-length: 3
+  max-length: 250
+  log-to-console: true
+  staff-sound:
+    sound: "minecraft:block.note_block.pling"
+    volume: 1.0
+    pitch: 1.4
+  submit-sound:
+    sound: "minecraft:entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.2
+
+# --------------------------------------------------------------
+# 20. Sistem /redeem Code (GUI & SQLite codes.db)
+# --------------------------------------------------------------
+redeem-code:
+  enabled: true
+  prompt-seconds: 30
+  gui-title: "<gold><bold>Redeem Code</bold></gold>"
+  sounds:
+    open:
+      sound: "minecraft:ui.button.click"
+      volume: 0.7
+      pitch: 1.1
+    click:
+      sound: "minecraft:ui.button.click"
+      volume: 0.8
+      pitch: 1.0
+    success:
+      sound: "minecraft:ui.toast.challenge_complete"
+      volume: 0.9
+      pitch: 1.1
+    error:
+      sound: "minecraft:entity.villager.no"
+      volume: 1.0
+      pitch: 1.0
+  # Daftar kode redeem bawaan config (riwayat pemakaian tetap tersimpan di codes.db).
+  # Contoh:
+  # codes:
+  #   WELCOME:
+  #     gold: 32
+  #     max-uses: 100
+  #     expires: "2027-01-01 23:59"   # format: "yyyy-MM-dd HH:mm" atau "never"
+  #     items:
+  #       - material: GOLDEN_APPLE
+  #         amount: 4
+  #         name: "<gold><bold>Welcome Apple</bold></gold>"
+  #         lore:
+  #           - "<gray>Hadiah kode WELCOME</gray>"
+  codes: {}
+
+# --------------------------------------------------------------
+# 21. Kustomisasi Nama & Lore GUI (Semua Menu)
+# --------------------------------------------------------------
+# Mendukung MiniMessage (<gold>, <#RRGGBB>, <gradient>, <font:...>), Unicode,
+# serta kode warna legacy (& / &#RRGGBB). Perubahan aktif setelah /sc reload.
+# Baris kosong "" menghasilkan baris jeda pada lore.
+# Catatan: Gunakan <gold_amount> (bukan <gold>) untuk angka Gold Ingot agar
+# tidak bentrok dengan tag warna MiniMessage <gold>.
+gui-items:
+  # Wallet (/wallet) - Placeholders: <max>, <balance>, <slots>
+  wallet:
+    locked-slot:
+      name: "<red>Locked Slot (Read-Only)</red>"
+      lore:
+        - "<gray>Current capacity: <yellow><max></yellow> Gold Ingots.</gray>"
+        - "<gray>Withdraw below the limit to deposit again.</gray>"
+
+  # Bounty (/bounty)
+  bounty:
+    # Placeholders: <player>, <bounty>, <pending_count>, <pending_gold>
+    self-head:
+      name: "<gold><bold>Bounty</bold></gold>"
+      lore:
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Pending Rewards: <yellow><pending_count></yellow> <dark_gray>(<gold><pending_gold> Gold</gold>)</dark_gray></gray>"
+        - "<gray>Claim and Redeem at the NPC only.</gray>"
+    # Placeholders: <bounty>, <atk>, <atk_pct>, <max_atk>, <def>, <def_pct>, <max_def>, <step>, <max_bounty>
+    stat-perks:
+      name: "<aqua><bold>Stat Perks</bold></aqua>"
+      lore:
+        - "<gray>Attack Damage: <green>+<atk> DMG</green> <dark_gray>(<atk_pct>%)</dark_gray></gray>"
+        - "<gray>Defense: <aqua>-<def>% DMG</aqua> <dark_gray>(<def_pct>%)</dark_gray></gray>"
+        - "<gray>Scales every <yellow>+<step></yellow> Bounty up to <yellow><max_bounty></yellow>.</gray>"
+        - "<gray>Max: <green>+<max_atk> DMG</green> and <aqua>-<max_def>%</aqua>.</gray>"
+    # Placeholders: <bounty>, <pvp_status>
+    pvp-locked:
+      name: "<yellow><bold>PvP Status</bold></yellow>"
+      lore:
+        - "<gray>Status: <red><bold>LOCKED</bold></red></gray>"
+        - "<gray>Locked ON while you have a Bounty.</gray>"
+    pvp-on:
+      name: "<yellow><bold>PvP Status</bold></yellow>"
+      lore:
+        - "<gray>Status: <green><bold>ON</bold></green></gray>"
+        - "<green>Click to toggle ON/OFF.</green>"
+    pvp-off:
+      name: "<yellow><bold>PvP Status</bold></yellow>"
+      lore:
+        - "<gray>Status: <gray><bold>OFF</bold></gray></gray>"
+        - "<green>Click to toggle ON/OFF.</green>"
+    most-wanted:
+      name: "<gold><bold>Most Wanted</bold></gold>"
+      lore:
+        - "<gray>View highest Bounty players.</gray>"
+        - "<yellow>Click to open.</yellow>"
+    close:
+      name: "<red><bold>Close</bold></red>"
+      lore:
+        - "<gray>Close this menu.</gray>"
+
+  # Most Wanted Leaderboard
+  most-wanted:
+    header:
+      name: "<gold><bold>Most Wanted</bold></gold>"
+      lore:
+        - "<gray>Total Wanted: <yellow><total></yellow></gray>"
+        - "<gray>Ranked by highest Bounty.</gray>"
+    empty:
+      name: "<yellow><bold>No Wanted Players</bold></yellow>"
+      lore:
+        - "<gray>No players have an active Bounty.</gray>"
+    entry-head:
+      name: "<yellow>#<rank></yellow> <gold><bold><player></bold></gold>"
+      lore:
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Perks: <green>+<atk> DMG</green> | <aqua>-<def>%</aqua></gray>"
+    back:
+      name: "<yellow><bold>Back</bold></yellow>"
+      lore:
+        - "<gray>Return to Bounty menu.</gray>"
+    prev-page:
+      name: "<yellow><bold>Previous Page</bold></yellow>"
+      lore:
+        - "<gray>Go to page <white><page></white>.</gray>"
+    page-info:
+      name: "<gold><bold>Page <page> / <total_pages></bold></gold>"
+      lore:
+        - "<gray>Total wanted: <yellow><total></yellow></gray>"
+    next-page:
+      name: "<yellow><bold>Next Page</bold></yellow>"
+      lore:
+        - "<gray>Go to page <white><page></white>.</gray>"
+    close:
+      name: "<red><bold>Close</bold></red>"
+      lore:
+        - "<gray>Close this menu.</gray>"
+
+  # Claim Reward Bounty (NPC /sc openclaim)
+  claim-reward:
+    header:
+      name: "<gold><bold>Claim Reward</bold></gold>"
+      lore:
+        - "<gray>Queue: <yellow><queue></yellow></gray>"
+        - "<gray>Total Gold: <gold><total_gold></gold></gray>"
+        - "<gray>Click a target head to claim Gold Ingots.</gray>"
+    empty:
+      name: "<yellow><bold>No Rewards Available</bold></yellow>"
+      lore:
+        - "<gray>You have no pending rewards to claim.</gray>"
+    reward-head:
+      name: "<gold><bold><victim></bold></gold>"
+      lore:
+        - "<gray>Target Bounty: <yellow><victim_bounty></yellow></gray>"
+        - "<gray>Reward: <gold><gold_amount> Gold Ingots</gold></gray>"
+        - "<gray>Date: <white><time></white></gray>"
+        - "<green>Click to claim reward.</green>"
+    prev-page:
+      name: "<yellow><bold>Previous Page</bold></yellow>"
+      lore:
+        - "<gray>Go to page <white><page></white>.</gray>"
+    page-info:
+      name: "<gold><bold>Page <page> / <total_pages></bold></gold>"
+      lore:
+        - "<gray>Total rewards: <yellow><total></yellow></gray>"
+    next-page:
+      name: "<yellow><bold>Next Page</bold></yellow>"
+      lore:
+        - "<gray>Go to page <white><page></white>.</gray>"
+    close:
+      name: "<red><bold>Close</bold></red>"
+      lore:
+        - "<gray>Close this menu.</gray>"
+
+  # Redeem Bounty (NPC /sc openredeem)
+  redeem-bounty:
+    info:
+      name: "<gold><bold>Redeem Info</bold></gold>"
+      lore:
+        - "<gray>Bounty: <gold><bounty></gold></gray>"
+        - "<gray>Max Redeem: <yellow><max_redeem></yellow></gray>"
+        - "<gray>Cost: <gold><cost_per> Gold</gold> per Bounty</gray>"
+        - "<gray>Your Gold: <yellow><inv_gold></yellow></gray>"
+    no-bounty:
+      name: "<green><bold>No Bounty</bold></green>"
+      lore:
+        - "<gray>You have no Bounty to redeem.</gray>"
+        - "<gray>Use <yellow>/pvp on/off</yellow> freely.</gray>"
+    locked:
+      name: "<red><bold>Redeem Locked</bold></red>"
+      lore:
+        - "<gray>Your Bounty (<gold><bounty></gold>) exceeds <yellow><max_redeem></yellow>.</gray>"
+        - "<red>It can only drop through PvP.</red>"
+    partial:
+      name: "<yellow><bold>Redeem <amount> Bounty</bold></yellow>"
+      lore:
+        - "<gray>Cost: <gold><cost_gold> Gold Ingots</gold></gray>"
+        - "<gray>Remaining Bounty: <yellow><remaining></yellow></gray>"
+        - "<green>Click to redeem.</green>"
+    all:
+      name: "<green><bold>Redeem All (<amount> Bounty)</bold></green>"
+      lore:
+        - "<gray>Cost: <gold><cost_gold> Gold Ingots</gold></gray>"
+        - "<gray>Remaining Bounty: <green>0</green></gray>"
+        - "<green>Click to redeem all.</green>"
+
+  # Redeem Code (/redeem) - Placeholders: <claimed>, <player>
+  redeem-code:
+    info:
+      name: "<gold><bold>Redeem Code</bold></gold>"
+      lore:
+        - "<gray>Claim Gold Ingots and special items.</gray>"
+        - "<gray>Codes Claimed: <yellow><claimed></yellow></gray>"
+        - "<gray>Limit: <white>1x per player</white></gray>"
+    enter:
+      name: "<green><bold>Enter Redeem Code</bold></green>"
+      lore:
+        - "<gray>Click to type a code in chat,</gray>"
+        - "<gray>or use <yellow>/redeem [code]</yellow>.</gray>"
+
+  # Rank Ticket Items (/sc giveticket) - Placeholders: <rank>, <group>
+  tickets:
+    regular:
+      name: "<yellow><bold>Regular Rank</bold></yellow>"
+      lore:
+        - "<gray>Rank: <yellow><rank></yellow></gray>"
+        - "<gray>Active until end of month.</gray>"
+        - "<gray>Stackable monthly extension.</gray>"
+        - "<green>Right-click to activate.</green>"
+    premium:
+      name: "<red><bold>Premium Rank</bold></red>"
+      lore:
+        - "<gray>Rank: <red><rank></red></gray>"
+        - "<gray>Active until end of month.</gray>"
+        - "<gray>Stackable monthly extension.</gray>"
+        - "<green>Right-click to activate.</green>"
+
+  # Rank Ticket Confirmation GUI - Placeholders: <rank>, <action>, <current_expires>, <new_expires>
+  ticket-confirm:
+    info:
+      name: "<gold><bold><rank> Rank</bold></gold>"
+      lore:
+        - "<gray>Action: <yellow><action></yellow></gray>"
+        - "<gray>Current: <white><current_expires></white></gray>"
+        - "<gray>Active Until: <green><new_expires></green></gray>"
+    confirm:
+      name: "<green><bold>Confirm</bold></green>"
+      lore:
+        - "<gray><action> <white><rank></white> until <green><new_expires></green>.</gray>"
+        - "<red>Consumes 1 ticket.</red>"
+    cancel:
+      name: "<red><bold>Cancel</bold></red>"
+      lore:
+        - "<gray>Cancel ticket activation.</gray>"
+
+# --------------------------------------------------------------
+# 22. Rank Ticket (Voucher Membership)
+# --------------------------------------------------------------
+tickets:
+  enabled: true
+  # Timezone untuk perhitungan akhir bulan (23:59:59 tanggal terakhir bulan).
+  timezone: "Asia/Jakarta"
+  # Interval pengecekan masa aktif habis (detik).
+  expire-check-interval-seconds: 60
+  confirm-gui-title: "<gold><bold>Activate <rank> Rank</bold></gold>"
+  regular:
+    material: MOJANG_BANNER_PATTERN
+    glow: true
+    luckperms-group: "regular"
+    display-name: "Regular"
+  premium:
+    material: FLOWER_BANNER_PATTERN
+    glow: true
+    luckperms-group: "premium"
+    display-name: "Premium"
+  sounds:
+    open:
+      sound: "minecraft:ui.button.click"
+      volume: 0.8
+      pitch: 1.1
+    confirm:
+      sound: "minecraft:ui.toast.challenge_complete"
+      volume: 0.9
+      pitch: 1.1
+    cancel:
+      sound: "minecraft:ui.button.click"
+      volume: 0.7
+      pitch: 0.9
+    error:
+      sound: "minecraft:entity.villager.no"
+      volume: 1.0
+      pitch: 1.0
+
+messages:
+  reloaded: "<green>Configuration reloaded.</green>"
+  reload-failed: "<red>Failed to reload config.yml: <yellow><error></yellow>. Previous settings kept; check console.</red>"
+  no-permission: "<red>You do not have permission.</red>"
+  usage: "<yellow>Usage: /sintascore reload</yellow>"
+  crystal-blocked: "<red>End Crystal is disabled.</red>"
+  bed-blocked: "<red>Beds cannot be used in this dimension.</red>"
+  anchor-blocked: "<red>Respawn Anchor cannot be used in this dimension.</red>"
+  anchor-place-blocked: "<red>Respawn Anchor is disabled.</red>"
+  tnt-minecart-blocked: "<red>TNT Minecart is disabled.</red>"
+  enchant-capped: "<yellow>Enchantment adjusted to server cap.</yellow>"
+  mace-enchant-blocked: "<red>Mace cannot be enchanted.</red>"
+  mace-cooldown: "<red>Mace on cooldown: <gold><time></gold>.</red>"
+  egapple-blocked: "<red>Enchanted Golden Apple is disabled.</red>"
+  tipped-arrow-blocked: "<red>Effect arrows are disabled.</red>"
+  potion-blocked: "<red>This potion is disabled.</red>"
+  inventory-limit: "<red>Inventory limit reached: max <gold><max></gold> <item>.</red>"
+  pearl-cooldown: "<red>Ender Pearl on cooldown: <gold><time></gold>.</red>"
+  player-only: "<red>This command is for players only.</red>"
+  gold-storage-blocked: "<red>Gold Ingots can only be stored in your inventory or /wallet.</red>"
+  wallet-disabled: "<red>Wallet is currently disabled.</red>"
+  wallet-cooldown: "<red>Wallet on cooldown: <gold><time></gold>.</red>"
+  wallet-gold-only: "<red>Wallet only accepts Gold Ingots.</red>"
+  wallet-full: "<red>Wallet is full (<gold><max></gold> Gold Ingots).</red>"
+  wallet-readonly: "<red>Read-only slot. Withdraw below <gold><max></gold> Gold Ingots to deposit.</red>"
+  wallet-vault-overflow-inventory: "<yellow>Wallet full. <gold><amount> Gold Ingot</gold> sent to your inventory.</yellow>"
+  bounty-disabled: "<red>Bounty system is currently disabled.</red>"
+  bounty-other-info: "<gold><player></gold> <dark_gray>|</dark_gray> <gray>Bounty: <gold><bounty></gold> | PvP Status: <pvp> | Stat Perks: <green>+<atk> DMG</green> / <aqua>-<def>% DMG</aqua></gray>"
+  bounty-player-not-found: "<red>Player <gold><player></gold> not found.</red>"
+  bounty-top-header: "<gold><bold>Top Wanted</bold></gold>"
+  bounty-top-entry: "<yellow>#<rank></yellow> <white><player></white> <dark_gray>-</dark_gray> <gold><bounty> Bounty</gold>"
+  bounty-top-empty: "<gray>No active Bounty targets.</gray>"
+  pvp-enabled: "<green>PvP Status: <bold>ON</bold>.</green>"
+  pvp-disabled: "<gray>PvP Status: <bold>OFF</bold>.</gray>"
+  pvp-locked: "<red>PvP Status is LOCKED while you have a Bounty (<gold><bounty></gold>).</red>"
+  pvp-cooldown: "<red>PvP toggle on cooldown: <gold><time></gold>.</red>"
+  pvp-status: "<gray>PvP Status: <pvp> <dark_gray>(Bounty: <gold><bounty></gold>)</dark_gray></gray>"
+  pvp-blocked-self: "<red>Turn on <gold>/pvp on</gold> to attack players.</red>"
+  pvp-blocked-target: "<red><gold><target></gold> has PvP OFF.</red>"
+  bounty-kill-reward: "<green>You killed <gold><victim></gold> <yellow>(+<gain> Bounty)</yellow>. Claim your <gold><gold_amount> Gold Ingot</gold> reward at the <yellow>Bounty Reward NPC</yellow>.</green>"
+  respawn-protection-started: "<green>Respawn Protection active for <gold><time></gold>.</green>"
+  respawn-protection-ended: "<yellow>Respawn Protection has expired.</yellow>"
+  respawn-protection-blocked-self: "<red>Cannot attack during Respawn Protection (<gold><time></gold>).</red>"
+  respawn-protection-blocked-target: "<red><gold><target></gold> has Respawn Protection (<yellow><time></yellow>).</red>"
+  bounty-death-loss: "<red>Killed by <gold><killer></gold>. Bounty <yellow>-<loss></yellow> (Remaining: <gold><bounty></gold>).</red>"
+  bounty-kill-cooldown: "<yellow>Kill on <gold><victim></gold> is on cooldown (<gold><time></gold>).</yellow>"
+  bounty-kill-same-ip: "<yellow>Kill on <gold><victim></gold> ignored (same IP).</yellow>"
+  bounty-kill-low-playtime: "<yellow>Kill on <gold><victim></gold> ignored (victim playtime below <gold><minutes>m</gold>).</yellow>"
+  bounty-queue-full: "<red>Claim Reward queue is full (<gold><max></gold>). Claim at the NPC first.</red>"
+  bounty-claim-npc-only: "<yellow>Claim Reward is only available at the NPC.</yellow>"
+  bounty-claim-no-space: "<red>Not enough inventory space. Need <gold><gold_amount> Gold Ingot</gold> (<yellow><slots></yellow> slots).</red>"
+  bounty-claim-success: "<green>Claimed <gold><gold_amount> Gold Ingot</gold> from <yellow><victim></yellow>.</green>"
+  bounty-redeem-npc-only: "<yellow>Redeem Bounty is only available at the NPC.</yellow>"
+  bounty-redeem-locked: "<red>Redeem locked above <gold><max></gold> Bounty (yours: <gold><bounty></gold>).</red>"
+  bounty-redeem-zero: "<green>You have no Bounty to redeem.</green>"
+  bounty-redeem-not-enough-gold: "<red>Not enough Gold Ingots. Need <gold><cost></gold> in inventory.</red>"
+  bounty-redeem-success: "<green>Redeemed <yellow><amount></yellow> Bounty for <gold><cost> Gold Ingot</gold>. Remaining: <gold><bounty></gold>.</green>"
+  bounty-admin-updated: "<green>Updated <gold><player></gold>'s Bounty to <yellow><bounty></yellow>.</green>"
+  admin-usage: "<yellow>Usage: /sintascore <reload|openclaim <player>|openredeem <player>|openfraksi <player>|openkits <player>|bounty <set|add|reset> <player> [amount]|code ...|reports [limit]|giveticket <player> <regular|premium> [amount]|waystone ...></yellow>"
+  skill-pickaxe-raised: "<yellow>You raised your pickaxe</yellow>"
+  skill-axe-raised: "<yellow>You raised your axe</yellow>"
+  skill-haste-activated: "<green>Haste II active for <gold><duration>s</gold>.</green>"
+  skill-haste-cooldown: "<red>Haste skill on cooldown: <gold><time></gold>.</red>"
+  skill-sword-ready: "<aqua>You ready your sword</aqua>"
+  skill-speed-cooldown: "<red>Speed skill on cooldown: <gold><time></gold>.</red>"
+  skill-blocked-bounty: "<red>Skills require 0 Bounty.</red>"
+  skill-blocked-pvp: "<red>Skills require PvP OFF.</red>"
+  skill-blocked-combat: "<red>Skills are disabled during Combat Tag.</red>"
+  skill-cancelled: "<yellow>Active skill cancelled.</yellow>"
+  scoreboard-disabled: "<red>Scoreboard is currently disabled.</red>"
+  scoreboard-shown: "<green>Scoreboard: <bold>ON</bold>.</green>"
+  scoreboard-hidden: "<gray>Scoreboard: <bold>OFF</bold>.</gray>"
+  carry-disabled: "<red>Carry is currently disabled.</red>"
+  carry-no-target: "<red>Look at a nearby player to carry.</red>"
+  carry-cannot-stack: "<red>Cannot stack carried players.</red>"
+  carry-target-busy: "<red>Target player cannot be carried right now.</red>"
+  carry-blocked-combat: "<red>Carry is disabled during Combat Tag.</red>"
+  carry-started: "<green>Carrying <gold><target></gold>. Press /carry to drop.</green>"
+  carry-carried: "<yellow><gold><carrier></gold> is carrying you. Press Shift to dismount.</yellow>"
+  carry-dropped: "<gray>You put down <gold><target></gold>.</gray>"
+  carry-dismounted: "<gray>You dismounted.</gray>"
+  shift-pickup-hint: "<yellow>Hold Shift to pick up items.</yellow>"
+  fraksi-disabled: "<red>Faction system is currently disabled.</red>"
+  fraksi-no-faction: "<gray>You are not in a Faction. Create one at the NPC or accept an invite.</gray>"
+  fraksi-pending-invite-info: "<yellow>Pending invite from <gold><faction></gold>. Use /fraksi accept or /fraksi deny.</yellow>"
+  fraksi-create-npc-only: "<yellow>Create a Faction at the Faction NPC.</yellow>"
+  fraksi-create-low-bounty: "<red>Need at least <gold><min></gold> Bounty to create a Faction (yours: <gold><bounty></gold>).</red>"
+  fraksi-create-no-gold: "<red>Need <gold><cost> Gold Ingots</gold> in your inventory to create a Faction.</red>"
+  fraksi-already-in: "<red>You are already in a Faction.</red>"
+  fraksi-name-prompt: "<yellow>Type your Faction name in chat (<gold><min>-<max></gold> chars). Type <red>cancel</red> to abort.</yellow>"
+  fraksi-create-cancelled: "<gray>Faction creation cancelled.</gray>"
+  fraksi-name-invalid: "<red>Invalid Faction name. Use <gold><min>-<max></gold> letters, numbers, spaces, _ or -.</red>"
+  fraksi-name-taken: "<red>Faction name <gold><faction></gold> is already taken.</red>"
+  fraksi-created: "<green>Faction <gold><faction></gold> created for <gold><cost> Gold Ingots</gold>.</green>"
+  fraksi-leader-only: "<red>Only the Faction Leader can do that.</red>"
+  fraksi-full: "<red>Your Faction is full (<gold><max></gold> members).</red>"
+  fraksi-target-in-faction: "<red><gold><player></gold> is already in a Faction.</red>"
+  fraksi-invite-sent: "<green>Invited <gold><player></gold> to <yellow><faction></yellow>.</green>"
+  fraksi-invite-received: "<yellow><gold><inviter></gold> invited you to Faction <gold><faction></gold>. Use <green>/fraksi accept</green> or <red>/fraksi deny</red>.</yellow>"
+  fraksi-no-invite: "<red>You have no pending Faction invite.</red>"
+  fraksi-joined: "<green>You joined Faction <gold><faction></gold>.</green>"
+  fraksi-member-joined: "<green><gold><player></gold> joined the Faction.</green>"
+  fraksi-invite-denied: "<gray>You declined the Faction invite.</gray>"
+  fraksi-kicked-sender: "<yellow>Kicked <gold><player></gold> from the Faction.</yellow>"
+  fraksi-kicked-target: "<red>You were kicked from Faction <gold><faction></gold>.</red>"
+  fraksi-left: "<gray>You left Faction <gold><faction></gold>.</gray>"
+  fraksi-member-left: "<gray><gold><player></gold> left the Faction.</gray>"
+  fraksi-leader-cannot-leave: "<red>Leaders cannot leave. Disband the Faction instead.</red>"
+  fraksi-disbanded: "<red>Faction <gold><faction></gold> has been disbanded.</red>"
+  fraksi-disbanded-broadcast: "<red>Your Faction <gold><faction></gold> was disbanded by the Leader.</red>"
+  fraksi-disband-npc-only: "<yellow>Factions can only be disbanded at the Faction Master NPC.</yellow>"
+  fraksi-no-permission: "<red>Your faction role does not allow this action.</red>"
+  fraksi-upgrade-disabled: "<red>Member slot upgrades are currently disabled.</red>"
+  fraksi-upgrade-max: "<yellow>Your faction is already at maximum capacity (<gold><cap></gold> members).</yellow>"
+  fraksi-upgrade-no-gold: "<red>Need <gold><cost> Gold Ingots</gold> in your inventory to upgrade slots.</red>"
+  fraksi-upgrade-success: "<green>Upgraded member capacity to <yellow><max_members></yellow> for <gold><cost> Gold Ingots</gold>.</green>"
+  fraksi-upgrade-broadcast: "<green><gold><player></gold> upgraded faction capacity to <yellow><max_members></yellow> members.</green>"
+  fraksi-ally-disabled: "<red>Faction alliances are currently disabled.</red>"
+  fraksi-ally-not-found: "<red>Faction <gold><faction></gold> not found.</red>"
+  fraksi-ally-self: "<red>You cannot ally with your own faction.</red>"
+  fraksi-ally-already: "<yellow>You are already allied with <gold><faction></gold>.</yellow>"
+  fraksi-ally-max-self: "<red>Your faction reached the max ally limit (<gold><max></gold>).</red>"
+  fraksi-ally-max-other: "<red><gold><faction></gold> reached the max ally limit (<gold><max></gold>).</red>"
+  fraksi-ally-sent: "<green>Sent ally request to <gold><faction></gold>.</green>"
+  fraksi-ally-received: "<yellow><gold><faction></gold> sent an ally request. Use <green>/faction ally accept <faction></green> or <red>deny</red>.</yellow>"
+  fraksi-ally-no-request: "<red>No pending ally request from <gold><faction></gold>.</red>"
+  fraksi-ally-accepted: "<green>Your faction is now allied with <gold><faction></gold>.</green>"
+  fraksi-ally-denied: "<gray>Declined ally request from <gold><faction></gold>.</gray>"
+  fraksi-ally-removed: "<yellow>Ended alliance with <gold><faction></gold>.</yellow>"
+  fraksi-ally-not-allied: "<red>You are not allied with <gold><faction></gold>.</red>"
+  fraksi-friendly-fire-blocked: "<yellow>Cannot harm faction members or allies.</yellow>"
+  fraksi-role-max: "<red>Maximum custom roles reached (<gold><max></gold>).</red>"
+  fraksi-role-prompt: "<yellow>Type the new role name in chat (<gold><min>-<max></gold> chars). Type <red>cancel</red> to abort.</yellow>"
+  fraksi-role-cancelled: "<gray>Role creation cancelled.</gray>"
+  fraksi-role-invalid: "<red>Invalid role name. Use <gold><min>-<max></gold> letters, numbers, spaces, _ or -.</red>"
+  fraksi-role-exists: "<red>Role <gold><role></gold> already exists.</red>"
+  fraksi-role-created: "<green>Created custom role <gold><role></gold>.</green>"
+  fraksi-role-not-found: "<red>Role <gold><role></gold> not found.</red>"
+  fraksi-role-deleted: "<yellow>Deleted role <gold><role></gold>. Affected members reverted to Member.</yellow>"
+  fraksi-role-assigned: "<green>Set <gold><player></gold>'s role to <yellow><role></yellow>.</green>"
+  fraksi-role-assigned-target: "<green>Your faction role is now <yellow><role></yellow>.</green>"
+  fraksi-role-leader-unchanged: "<red>The Leader role cannot be changed.</red>"
+  fraksi-color-invalid: "<red>Invalid color <gold><color></gold>. Use /faction color to pick one.</red>"
+  fraksi-color-updated: "<green>Faction color updated to <gold><color></gold>.</green>"
+  fraksi-top-empty: "<gray>No factions exist yet.</gray>"
+  fraksi-top-header: "<gold><bold>Top Bounty Factions</bold></gold>"
+  fraksi-top-entry: "<yellow>#<rank></yellow> <faction_colored> <dark_gray>-</dark_gray> <gold><total_bounty> Bounty</gold> <dark_gray>(<members>/<max_members>)</dark_gray>"
+  report-disabled: "<red>Report system is currently disabled.</red>"
+  report-usage: "<yellow>Usage: /report <reason></yellow>"
+  report-too-short: "<red>Report must be at least <gold><min></gold> characters.</red>"
+  report-too-long: "<red>Report cannot exceed <gold><max></gold> characters.</red>"
+  report-cooldown: "<red>Report on cooldown: <gold><time></gold>.</red>"
+  report-sent: "<green>Report #<yellow><id></yellow> sent to staff.</green>"
+  report-staff-notify: "<red>[REPORT #<id>]</red> <gold><player></gold> <dark_gray>(<world> <x>, <y>, <z>):</dark_gray> <white><message></white>"
+  report-list-header: "<gold><bold>Recent Reports</bold></gold> <dark_gray>(<count>)</dark_gray>"
+  report-list-entry: "<yellow>#<id></yellow> <dark_gray>[<time>]</dark_gray> <gold><player></gold> <dark_gray>(<world> <x>,<y>,<z>):</dark_gray> <white><message></white>"
+  report-list-empty: "<gray>No reports found.</gray>"
+  redeem-disabled: "<red>Redeem code system is currently disabled.</red>"
+  redeem-prompt: "<yellow>Type your redeem code in chat. Type <red>cancel</red> to abort.</yellow>"
+  redeem-cancelled: "<gray>Redeem cancelled.</gray>"
+  redeem-not-found: "<red>Code <gold><code></gold> not found or disabled.</red>"
+  redeem-expired: "<red>Code <gold><code></gold> has expired.</red>"
+  redeem-max-uses: "<red>Code <gold><code></gold> has reached max uses.</red>"
+  redeem-already-claimed: "<red>You already claimed code <gold><code></gold>.</red>"
+  redeem-no-space: "<red>Not enough inventory space to claim code <gold><code></gold>.</red>"
+  redeem-success: "<green>Claimed code <gold><code></gold>: <yellow><rewards></yellow>.</green>"
+  redeem-error: "<red>Could not claim code <gold><code></gold>. Try again.</red>"
+  code-admin-usage: "<yellow>Usage: /sc code <create <code> <gold> [maxUses] [expires]|additem <code>|clearitems <code>|delete <code>|info <code>|list></yellow>"
+  code-admin-created: "<green>Created code <gold><code></gold> (<yellow><gold_amount> Gold Ingot</yellow>, max: <yellow><max_uses></yellow>, expires: <yellow><expires></yellow>).</green>"
+  code-admin-exists: "<red>Code <gold><code></gold> already exists.</red>"
+  code-admin-invalid: "<red>Invalid code or parameter: <gold><detail></gold>.</red>"
+  code-admin-deleted: "<yellow>Deleted code <gold><code></gold>.</yellow>"
+  code-admin-item-added: "<green>Added held item to code <gold><code></gold> (<yellow><count></yellow> items).</green>"
+  code-admin-item-empty: "<red>Hold an item in your main hand first.</red>"
+  code-admin-items-cleared: "<yellow>Cleared custom items from code <gold><code></gold>.</yellow>"
+  code-admin-info: "<gold><code></gold> <dark_gray>|</dark_gray> <gray>Gold: <yellow><gold_amount></yellow> | Items: <yellow><items></yellow> | Uses: <yellow><uses>/<max_uses></yellow> | Expires: <yellow><expires></yellow> | Source: <white><source></white></gray>"
+  code-admin-list-header: "<gold><bold>Redeem Codes</bold></gold> <dark_gray>(<count>)</dark_gray>"
+  code-admin-list-entry: "<yellow><code></yellow> <dark_gray>-</dark_gray> <gray>Gold: <gold><gold_amount></gold>, Items: <white><items></white>, Uses: <white><uses>/<max_uses></white>, Exp: <white><expires></white></gray>"
+  code-admin-list-empty: "<gray>No redeem codes configured.</gray>"
+  ticket-disabled: "<red>Rank ticket system is currently disabled.</red>"
+  ticket-give-usage: "<yellow>Usage: /sc giveticket <player> <regular|premium> [amount]</yellow>"
+  ticket-invalid-rank: "<red>Invalid rank. Use <yellow>regular</yellow> or <yellow>premium</yellow>.</red>"
+  ticket-invalid-amount: "<red>Invalid amount. Enter a number between 1 and 36.</red>"
+  ticket-given-sender: "<green>Gave <yellow><amount>x</yellow> <gold><rank></gold> Rank Ticket to <gold><player></gold>.</green>"
+  ticket-given-target: "<green>You received <yellow><amount>x</yellow> <gold><rank></gold> Rank Ticket. Right-click to activate.</green>"
+  ticket-missing: "<red>Ticket not found in your inventory.</red>"
+  ticket-already-used: "<red>This ticket has already been redeemed.</red>"
+  ticket-activated: "<green>Activated <gold><rank></gold> rank until <yellow><expires></yellow>.</green>"
+  ticket-extended: "<green>Extended <gold><rank></gold> rank until <yellow><expires></yellow>.</green>"
+  ticket-cancelled: "<gray>Ticket activation cancelled.</gray>"
+  ticket-expired: "<yellow>Your <gold><rank></gold> rank has expired.</yellow>"
+  ticket-luckperms-missing: "<red>LuckPerms is not available. Contact an admin.</red>"
+  waystone-disabled: "<red>Waystones are currently disabled.</red>"
+  waystone-admin-usage: "<yellow>Usage: /sc waystone <create <id> <global|public> <name...>|remove <id>|list|settype <id> <global|public>></yellow>"
+  waystone-invalid-id: "<red>Invalid Waystone ID. Use 2-32 letters, numbers, _ or -.</red>"
+  waystone-invalid-type: "<red>Invalid type. Use <yellow>global</yellow> or <yellow>public</yellow>.</red>"
+  waystone-no-lodestone: "<red>Look at a Lodestone block or stand directly on one.</red>"
+  waystone-exists: "<red>A Waystone with ID <gold><id></gold> already exists.</red>"
+  waystone-location-taken: "<red>This Lodestone is already registered as Waystone <gold><id></gold>.</red>"
+  waystone-not-found: "<red>Waystone <gold><id></gold> not found.</red>"
+  waystone-created: "<green>Created <yellow><type></yellow> Waystone <gold><name></gold> (<gray><id></gray>) at <white><world> <x>, <y>, <z></white>.</green>"
+  waystone-removed: "<yellow>Removed Waystone <gold><name></gold> (<gray><id></gray>).</yellow>"
+  waystone-type-updated: "<green>Updated Waystone <gold><name></gold> (<gray><id></gray>) type to <yellow><type></yellow>.</green>"
+  waystone-list-header: "<gold><bold>Waystones</bold></gold> <dark_gray>(<count>)</dark_gray>"
+  waystone-list-entry: "<yellow><id></yellow> <dark_gray>-</dark_gray> <gold><name></gold> <dark_gray>[<type>]</dark_gray> <gray><world> <x>, <y>, <z></gray>"
+  waystone-list-empty: "<gray>No Waystones have been created yet.</gray>"
+  waystone-discovered: "<green>Discovered Waystone <gold><name></gold>. Right-click again to travel.</green>"
+  waystone-combat-blocked: "<red>You cannot use Waystones during Combat Tag.</red>"
+  waystone-cooldown: "<red>Waystone teleport on cooldown: <gold><time></gold>.</red>"
+  waystone-warmup-start: "<yellow>Teleporting to <gold><name></gold> in <white><seconds>s</white>. Do not move.</yellow>"
+  waystone-warmup-tick: "<gold>Teleporting to <yellow><name></yellow> in <white><seconds>s</white>...</gold>"
+  waystone-warmup-cancelled-move: "<red>Teleport cancelled because you moved.</red>"
+  waystone-warmup-cancelled-damage: "<red>Teleport cancelled because you took damage.</red>"
+  waystone-warmup-cancelled-combat: "<red>Teleport cancelled because you entered combat.</red>"
+  waystone-warmup-already-active: "<yellow>You are already teleporting to a Waystone.</yellow>"
+  waystone-teleported: "<green>Teleported to <gold><name></gold>.</green>"
+  waystone-already-here: "<yellow>You are already at <gold><name></gold>.</yellow>"
+  waystone-world-missing: "<red>Destination world for <gold><name></gold> is unavailable.</red>"
+  waystone-protected: "<red>This Waystone Lodestone is protected.</red>"
+  kit-disabled: "<red>Kits are currently disabled.</red>"
+  kit-combat-blocked: "<red>You cannot open or claim Kits during Combat Tag.</red>"
+  kit-no-permission: "<red>You do not have permission to claim <gold><kit></gold>.</red>"
+  kit-cooldown: "<red><gold><kit></gold> is on cooldown: <yellow><time></yellow>.</red>"
+  kit-no-space: "<red>Not enough inventory space. Need <yellow><slots></yellow> empty slots.</red>"
+  kit-claimed: "<green>Claimed <gold><kit></gold>.</green>"
+  kit-not-found: "<red>Kit not found.</red>"
+  extraec-disabled: "<red>Extra Enderchest is currently disabled.</red>"
+  extraec-combat-blocked: "<red>You cannot open Extra Enderchest during Combat Tag.</red>"
+  extraec-no-slots: "<yellow>You have no extra Enderchest slots unlocked.</yellow>"
+  extraec-command-disabled: "<yellow>Open an Ender Chest block to access your extra slots.</yellow>"
+  extraec-readonly: "<red>Read-only slot. You can only withdraw items from locked slots.</red>"
+  extraec-already-open: "<red>Your Enderchest is already open.</red>"
+  skill-disabled: "<red>Skills are currently disabled.</red>"
+  skill-locked-playtime: "<red><gold><skill></gold> unlocks at <yellow><required></yellow> playtime (yours: <white><current></white>).</red>"
+  skill-cooldown: "<red><gold><skill></gold> is on cooldown: <yellow><time></yellow>.</red>"
+  skill-activated: "<green>Activated <gold><skill></gold> (<white><effects></white>).</green>"
+  skill-bounty-active: "<red>Bounty skills are now active. PvP is locked ON.</red>"
+  skill-bounty-lock-chat: "<dark_red>Your Bounty exceeded <gold><threshold></gold>. High Bounty lock is now active.</dark_red>"
+  bounty-lock-blocked: "<red>This feature is locked while your Bounty is above <gold><threshold></gold>.</red>"

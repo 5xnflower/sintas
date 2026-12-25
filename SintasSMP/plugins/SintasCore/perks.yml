@@ -1,0 +1,72 @@
+# SintasCore Membership Perks Configuration
+# Reload safely with /sc reload.
+# Resolver picks the highest value across all tiers matching a player's permission or LuckPerms group.
+
+enabled: true
+
+extra-enderchest:
+  enabled: true
+  # Right-clicking an Ender Chest block opens a unified GUI when the player has extra slots or leftover items.
+  intercept-enderchest-block: true
+  # Allow /extraec command to open extra slots directly.
+  allow-command-open: true
+  block-in-combat: true
+  gui-title-unified: "<dark_purple><bold>Ender Chest</bold></dark_purple> <dark_gray>(<slots> Slots)</dark_gray>"
+  gui-title-extra: "<dark_purple><bold>Extra Ender Chest</bold></dark_purple> <dark_gray>(+<slots> Slots)</dark_gray>"
+  locked-slot-name: "<red><bold>Locked Slot</bold></red>"
+  locked-slot-lore:
+    - "<gray>Upgrade your rank to unlock this slot.</gray>"
+  sounds:
+    open:
+      sound: "minecraft:block.ender_chest.open"
+      volume: 0.7
+      pitch: 1.0
+    close:
+      sound: "minecraft:block.ender_chest.close"
+      volume: 0.7
+      pitch: 1.0
+    error:
+      sound: "minecraft:entity.villager.no"
+      volume: 1.0
+      pitch: 1.0
+
+# External permission reference (configure in your Auction House / Nick plugins & LuckPerms):
+# Auction Slots: Default/Booster = 3, Regular/Media = 6, Premium = 9
+# Nick Command: Media group only
+
+tiers:
+  default:
+    permission: ""
+    luckperms-group: ""
+    wallet-slots: 9
+    extra-enderchest-slots: 0
+    faction-discount-percent: 0
+    redeem-discount-percent: 0
+  booster:
+    permission: "sintascore.perk.booster"
+    luckperms-group: "booster"
+    wallet-slots: 9
+    extra-enderchest-slots: 0
+    faction-discount-percent: 0
+    redeem-discount-percent: 0
+  regular:
+    permission: "sintascore.perk.regular"
+    luckperms-group: "regular"
+    wallet-slots: 18
+    extra-enderchest-slots: 9
+    faction-discount-percent: 15
+    redeem-discount-percent: 5
+  media:
+    permission: "sintascore.perk.media"
+    luckperms-group: "media"
+    wallet-slots: 18
+    extra-enderchest-slots: 9
+    faction-discount-percent: 15
+    redeem-discount-percent: 5
+  premium:
+    permission: "sintascore.perk.premium"
+    luckperms-group: "premium"
+    wallet-slots: 27
+    extra-enderchest-slots: 18
+    faction-discount-percent: 25
+    redeem-discount-percent: 10

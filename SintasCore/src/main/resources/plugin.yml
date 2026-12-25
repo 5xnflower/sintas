@@ -1,0 +1,144 @@
+name: SintasCore
+version: '${project.version}'
+main: id.sintas.core.SintasCore
+api-version: '1.21'
+description: '${project.description}'
+authors: [ SintasSMP ]
+softdepend: [ PlaceholderAPI, LuckPerms, Vault, WorldGuard, CombatTag, GriefPrevention ]
+
+commands:
+  sintascore:
+    description: SintasCore admin command
+    usage: /sintascore <reload|openclaim|openredeem|openfraksi|openkits|bounty|code|reports|giveticket|waystone>
+    aliases: [ sc ]
+  wallet:
+    description: Open your Gold Ingot wallet GUI
+    usage: /wallet
+    permission: sintascore.wallet
+  bounty:
+    description: Open the Bounty and Most Wanted GUI
+    usage: /bounty [player|top]
+    permission: sintascore.bounty
+  pvp:
+    description: Toggle PvP ON/OFF (locked ON with 1+ Bounty)
+    usage: /pvp [on|off|status]
+    permission: sintascore.pvp
+  scoreboard:
+    description: Show or hide the sidebar scoreboard
+    usage: /hud [on|off]
+    aliases: [ sb, hud ]
+    permission: sintascore.scoreboard
+  carry:
+    description: Carry a nearby player
+    usage: /carry
+    permission: sintascore.carry
+  fraksi:
+    description: Open the Faction menu or manage allies, roles, colors, and rankings
+    usage: /faction [accept|deny|invite|kick|leave|top|color|ally|role]
+    aliases: [ faction, f ]
+    permission: sintascore.fraksi
+  report:
+    description: Send a report to online staff
+    usage: /report <reason>
+    permission: sintascore.report
+  redeem:
+    description: Open the Redeem Code GUI or claim a code
+    usage: /redeem [code]
+    aliases: [ redeemcode, code ]
+    permission: sintascore.redeem
+  extraec:
+    description: Open your extra Enderchest storage slots
+    usage: /extraec
+    aliases: [ eec ]
+    permission: sintascore.extraec
+  rules:
+    description: View server and chat rules
+    usage: /rules
+  discord:
+    description: Get the server Discord invite link
+    usage: /discord
+  skill:
+    description: View your skills and bounty progress
+    usage: /skill
+    aliases: [ skills ]
+    permission: sintascore.skill
+
+permissions:
+  sintascore.admin:
+    description: Access to SintasCore admin commands
+    default: op
+  sintascore.admin.ticket:
+    description: Access to /sc giveticket
+    default: op
+  sintascore.admin.waystone:
+    description: Access to /sc waystone admin commands
+    default: op
+  sintascore.admin.kits:
+    description: Access to /sc openkits
+    default: op
+  sintascore.extraec:
+    description: Access to /extraec
+    default: true
+  sintascore.perk.booster:
+    description: Booster rank perks
+    default: false
+  sintascore.perk.regular:
+    description: Regular rank perks (18 wallet, +9 EC, 15% faction, 5% redeem)
+    default: false
+  sintascore.perk.media:
+    description: Media rank perks (18 wallet, +9 EC, 15% faction, 5% redeem)
+    default: false
+  sintascore.perk.premium:
+    description: Premium rank perks (27 wallet, +18 EC, 25% faction, 10% redeem)
+    default: false
+  sintascore.kit.starter:
+    description: Claim Starter Kit
+    default: true
+  sintascore.kit.booster:
+    description: Claim Booster Kit
+    default: false
+  sintascore.kit.media:
+    description: Claim Media Kit
+    default: false
+  sintascore.kit.regular:
+    description: Claim Regular Kit
+    default: false
+  sintascore.kit.premium:
+    description: Claim Premium Kit
+    default: false
+  sintascore.skill:
+    description: Access to /skill
+    default: true
+  sintascore.wallet:
+    description: Access to /wallet
+    default: true
+  sintascore.wallet.regular:
+    description: Regular /wallet capacity (18 slots)
+    default: false
+  sintascore.wallet.premium:
+    description: Premium /wallet capacity (27 slots)
+    default: false
+  sintascore.bounty:
+    description: Access to /bounty
+    default: true
+  sintascore.pvp:
+    description: Access to /pvp
+    default: true
+  sintascore.scoreboard:
+    description: Access to /hud (/sb, /scoreboard)
+    default: true
+  sintascore.carry:
+    description: Access to /carry
+    default: true
+  sintascore.fraksi:
+    description: Access to /faction
+    default: true
+  sintascore.report:
+    description: Access to /report
+    default: true
+  sintascore.staff.report:
+    description: Receive /report notifications and STAFF tab prefix
+    default: op
+  sintascore.redeem:
+    description: Access to /redeem
+    default: true
